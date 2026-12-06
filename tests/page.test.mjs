@@ -19,6 +19,7 @@ test('every map has a card, a readable name and a screenshot slot', () => {
   for (const m of MAPS) {
     assert.match(html, new RegExp(`data-map="${m}" data-name="[^"]+"`), m);
     assert.ok(html.includes(`data-shot="maps/${m}.webp"`), m);
+    assert.ok(!html.includes(`<img src="shots/maps/${m}.webp" alt="`) || html.includes(`<img src="shots/maps/${m}.webp" alt=""`), `${m}: the heading names the map, so the picture is not read out too`);
   }
   assert.equal((html.match(/data-map="/g) ?? []).length, 18);
 });
@@ -58,16 +59,17 @@ test('works without JavaScript: the live parts say "Status unavailable" until da
 test('nothing loads from another site, and no personal or old names', () => {
   const loads = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   const offsite = loads.filter((u) => /^(https?:)?\/\//.test(u));
-  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$)/;
+  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$|gamebanana\.com\/mods\/\d+$|playit\.gg$)/;
   assert.deepEqual(offsite.filter((u) => !allowed.test(u)), []);
   assert.doesNotMatch(read('style.css'), /url\((?!'assets\/|"data:|data:)/, 'CSS loads only our own files');
   assert.doesNotMatch(html + read('style.css') + read('js/app.js'), /Pure Tech|puretech/i);
   assert.doesNotMatch(text, /—/, 'no em-dash in the copy');
 });
 
-test('the footer says who made it, with both Crisp Tech links', () => {
+test('the footer says who made and runs it, once, with both Crisp Tech links and playit.gg', () => {
   const foot = html.match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0] ?? '';
-  assert.match(foot, /Made by Crisp Tech/);
+  assert.match(foot, /Made and run by Crisp Tech, with <a href="https:\/\/playit\.gg">playit\.gg<\/a>/);
+  assert.equal((foot.match(/Crisp Tech/g) ?? []).length, 1, 'said once');
   for (const u of ['https://github.com/crisptech', 'https://crisptech.dev']) assert.ok(foot.includes(`href="${u}"`), u);
 });
 
@@ -85,7 +87,7 @@ test('first load stays under 1.5 MB without screenshots', () => {
 test('shots.mjs fills a slot once its file exists and leaves the others', () => {
   const page = '<figure class="shot" data-shot="maps/a.webp"><span class="shot-empty" aria-hidden="true">A</span></figure><figure class="shot" data-shot="maps/b.webp"><span class="shot-empty" aria-hidden="true">B</span></figure>';
   const once = fill(page, (f) => f === 'maps/a.webp', () => ({ w: 1280, h: 720 }));
-  assert.match(once.html, /<img src="shots\/maps\/a\.webp" alt="A" width="1280" height="720" loading="lazy" decoding="async">/);
+  assert.match(once.html, /<img src="shots\/maps\/a\.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">/);
   assert.deepEqual(once.missing, ['maps/b.webp']);
   assert.equal(fill(once.html, (f) => f === 'maps/a.webp', () => ({ w: 1280, h: 720 })).html, once.html, 'running twice changes nothing');
 });
@@ -94,4 +96,29 @@ test('webpSize reads the three WebP header kinds', () => {
   const vp8x = Buffer.alloc(30); vp8x.write('RIFF', 0); vp8x.write('WEBP', 8); vp8x.write('VP8X', 12); vp8x.writeUIntLE(1279, 24, 3); vp8x.writeUIntLE(719, 27, 3);
   assert.deepEqual(webpSize(vp8x), { w: 1280, h: 720 });
   assert.equal(webpSize(Buffer.from('not a webp at all, no')), null);
+});
+
+test('every map picture names its authors and links to the map on GameBanana', () => {
+  const credits = JSON.parse(read('shots/credits.json'));
+  for (const m of MAPS) {
+    const start = html.indexOf(`<li data-map="${m}"`);
+    const card = html.slice(start, html.indexOf('</li>', start));
+    if (!card.includes('<img ')) continue;
+    const c = credits[m];
+    assert.ok(c, `${m} has a credit entry`);
+    assert.ok(card.includes(`href="${c.gamebanana}"`), `${m} links to ${c.gamebanana}`);
+    for (const a of c.authors) assert.ok(card.includes(a.replace(/&/g, '&amp;').replace(/</g, '&lt;')), `${m} names ${a}`);
+  }
+  const foot = html.match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0] ?? '';
+  for (const k of ['bg-1', 'bg-2', 'bg-3']) if (html.includes(`shots/${k}.webp`)) assert.ok(foot.includes(`href="${credits[k].gamebanana}"`), `${k} credited in the footer`);
+});
+
+test('credit() escapes names and changes nothing on a second run', async () => {
+  const { credit } = await import('../tools/shots.mjs');
+  const page = '<li data-map="jb_x" data-name="X"><figure class="shot" data-shot="maps/jb_x.webp"><img src="shots/maps/jb_x.webp" alt="X"></figure><h3>X</h3><p class="file">jb_x</p><div class="wins" hidden></div></li>\n<footer class="foot"><div class="wrap"><p class="small credits-bg" hidden></p></div></footer>';
+  const credits = { jb_x: { authors: ['<b>A</b>', 'B&C', "$&$'$nake"], gamebanana: 'https://gamebanana.com/mods/1' }, 'bg-1': { authors: ['D'], gamebanana: 'https://gamebanana.com/mods/2', map: 'jb_x' } };
+  const once = credit(page, credits, ['bg-1']);
+  assert.match(once, /<p class="credit">Map and screenshot by &lt;b&gt;A&lt;\/b&gt;, B&amp;C, \$&amp;\$'\$nake, <a href="https:\/\/gamebanana\.com\/mods\/1" aria-label="X on GameBanana">on GameBanana<\/a><\/p>/);
+  assert.match(once, /Background pictures from GameBanana: <a href="https:\/\/gamebanana\.com\/mods\/2">X<\/a> by D\./);
+  assert.equal(credit(once, credits, ['bg-1']), once);
 });

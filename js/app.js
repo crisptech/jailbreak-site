@@ -36,15 +36,20 @@ const backdrop = document.querySelector('.backdrop');
 const shots = (backdrop?.dataset.shots ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 if (shots.length) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const [i, src] of (still ? shots.slice(0, 1) : shots).entries()) {
+  // Each picture is fetched 2 s before its turn in the crossfade, not all at once on arrival (they are 180 to 360 KB).
+  const add = (src, delay) => {
     const img = new Image();
     img.alt = '';
     img.decoding = 'async';
     img.src = src;
-    img.style.animationDelay = `${i * 8}s`;
+    img.style.animationDelay = `${delay}s`;
     if (!still && shots.length > 1) img.className = 'fade';
     backdrop.append(img);
-  }
+  };
+  (still ? shots.slice(0, 1) : shots).forEach((src, i) => {
+    if (i === 0) add(src, 0);
+    else setTimeout(() => add(src, 2), (i * 8 - 2) * 1000);
+  });
   backdrop.style.setProperty('--shots', shots.length);
 }
 
@@ -102,8 +107,10 @@ function scoreboard(stats) {
   const body = panel.querySelector('tbody');
   const boards = BOARDS.filter((b) => board(stats, b.key).length);
   if (!boards.length) {
-    panel.closest('[data-when="live"]').hidden = true;
-    panel.closest('.scoreboard').querySelector('[data-when="unavailable"]').hidden = false;
+    // Fresh data, nobody on the boards yet (a new season, or a quiet start): say so, never "unavailable".
+    list.hidden = true;
+    panel.hidden = true;
+    panel.closest('.scoreboard').querySelector('.sb-empty').hidden = false;
     return;
   }
   const tabs = boards.map((b, i) => {

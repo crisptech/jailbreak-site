@@ -15,10 +15,10 @@ The website for Crisp Jailbreak, a Counter-Strike: Source jailbreak server run b
 ## Common changes
 
 - **Game address**: search `index.html` for the address and change every copy (the link, the box, the console line). It is the server's public UDP address.
-- **Backup address**: the same playit tunnel by its IP (`147.185.221.218:24024`), in the `BACKUP` block under Play now. If playit changes the tunnel's IP, change every copy.
+- **Backup address**: the same playit tunnel by its IP (`147.185.221.218:24024`), in the `BACKUP` block under Play now (a closed "Main address not working?" section players open). If playit changes the tunnel's IP, change every copy.
 - The map-download tunnel is never shown on the page (a test checks).
 - **Rules**: everything between `RULES START` and `RULES END` in `index.html`.
-- **Screenshots**: save them as `shots/maps/<map file name>.webp` and `shots/bg-1.webp` to `bg-3.webp`, then run `npm run shots`.
+- **Screenshots**: save them as `shots/maps/<map file name>.webp` (1280x720) and `shots/bg-1.webp` to `bg-3.webp` (1920x1080), then run `npm run shots`. The current pictures are the map authors' screenshots from GameBanana; `shots/credits.json` holds each one's authors and map page, and `npm run shots` writes the credit under each card and the background credits in the footer. A picture without an entry there gets no credit line, so add one.
 - **Maps**: one `<li data-map=... data-name=...>` per map in the Maps section.
 
 ## Live data
