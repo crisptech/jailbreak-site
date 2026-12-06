@@ -15,6 +15,7 @@ The website for Crisp Jailbreak, a Counter-Strike: Source jailbreak server run b
 ## Common changes
 
 - **Game address**: search `index.html` for the address and change every copy (the link, the box, the console line). It is the server's public UDP address.
+- **Join links**: `steam://run/240//+connect%20<address>` (240 is Counter-Strike: Source). Never `steam://connect/`: Steam looks that address up in its own server list, finds nothing at a playit tunnel and fails with JoinError_AppNotFound. A run link joins only when the game is already open (a closed game opens to the main menu), which the note under Play now says; a test keeps connect links out.
 - **Backup address**: the same playit tunnel by its IP (`147.185.221.218:24024`), in the `BACKUP` block under Play now (a closed "Main address not working?" section players open). If playit changes the tunnel's IP, change every copy.
 - The map-download tunnel is never shown on the page (a test checks).
 - **Rules**: everything between `RULES START` and `RULES END` in `index.html`.

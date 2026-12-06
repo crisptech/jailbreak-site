@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-06)
+
+- Fixed: Play now and Join the backup never joined. Steam checks a join link against its own server list, which has nothing at our address, and gave up after about 25 seconds (3 of 3 tries). The buttons now start Counter-Strike: Source with the connect command instead: with the game open they joined in 1 to 4 seconds (4 of 4 tries).
+- New: a note under Play now says to open Counter-Strike: Source first. If the game was closed, the button opens it to the main menu, and a second click joins.
+
 ## 0.2.0 (2026-12-06)
 
 - New: a picture of every map, and three darkened map pictures behind the page. They are the map authors' own screenshots from GameBanana: each card names its authors and links to the map's page, and the footer credits the background pictures.

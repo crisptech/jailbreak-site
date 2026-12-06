@@ -1,6 +1,6 @@
 {
   "name": "jailbreak-site",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "The website for Crisp Jailbreak, a Counter-Strike: Source jailbreak server.",
   "author": "Crisp Tech",

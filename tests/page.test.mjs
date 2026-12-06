@@ -35,13 +35,16 @@ test('joining: one Discord invite, a real game address in every place', () => {
   const invites = new Set(html.match(/https:\/\/discord\.gg\/[A-Za-z0-9]+/g));
   assert.deepEqual([...invites], ['https://discord.gg/VcGqJb6eEx']);
   const addr = 'mcgraw-vitality.tun.ply.gg:24024';
-  assert.ok(html.includes(`steam://connect/${addr}`));
+  const join = (a) => `href="steam://run/240//+connect%20${a}"`;
+  assert.doesNotMatch(html, /steam:\/\/connect/, 'Steam fails a connect link to a playit address (JoinError_AppNotFound)');
+  assert.ok(html.includes(join(addr)), 'Play now');
+  assert.match(text, /Open Counter-Strike: Source first, then click Play now\./, 'says to open the game first');
   assert.ok(html.includes(`<code id="addr-main">${addr}</code>`));
   assert.ok(html.includes(`connect ${addr}`));
   assert.doesNotMatch(html, /203\.0\.113\.|\[(MAIN|BACKUP) ADDRESS\]/, 'no placeholder addresses');
   const backup = '147.185.221.218:24024';
-  assert.ok(html.includes(`steam://connect/${backup}`) && html.includes(`<code id="addr-backup">${backup}</code>`) && html.includes(`connect ${backup}`));
-  assert.ok(html.indexOf(`steam://connect/${addr}`) < html.indexOf(`steam://connect/${backup}`), 'main before backup');
+  assert.ok(html.includes(join(backup)) && html.includes(`<code id="addr-backup">${backup}</code>`) && html.includes(`connect ${backup}`));
+  assert.ok(html.indexOf(join(addr)) < html.indexOf(join(backup)), 'main before backup');
   assert.doesNotMatch(html, /mcgraw-unrigged|:42600/, 'the map-download tunnel never appears on the page');
 });
 
