@@ -1,0 +1,9 @@
+# The live numbers live in crisptech/jailbreak-data; never commit a copy here.
+stats.json
+node_modules/
+.cache/
+*.log
+.DS_Store
+.env*
+# Raw screenshots before conversion; only the .webp files under shots/ are published.
+shots/raw/

@@ -1,0 +1,12 @@
+{
+  "name": "jailbreak-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The website for Crisp Jailbreak, a Counter-Strike: Source jailbreak server.",
+  "author": "Crisp Tech",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "shots": "node tools/shots.mjs"
+  }
+}

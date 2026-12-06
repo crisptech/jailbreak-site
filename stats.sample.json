@@ -1,0 +1,437 @@
+{
+  "_note": "SAMPLE DATA for local previews only (localhost or ?sample=1). Never deployed as real numbers.",
+  "updated": "2026-12-06T18:00:00Z",
+  "server": {
+    "online": true,
+    "map": "jb_vipinthemix_v1_2",
+    "players": 14,
+    "max_players": 32
+  },
+  "leaderboards": {
+    "warden": [
+      {
+        "name": "Sample Player 1",
+        "steamid64": "76561198000000000",
+        "value": 41,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "<b>Sample tag test</b>",
+        "steamid64": "76561198000000001",
+        "value": 29,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 3 with a very long name that wraps",
+        "steamid64": "76561198000000002",
+        "value": 27,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 4",
+        "steamid64": "76561198000000003",
+        "value": 21,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 5",
+        "steamid64": "76561198000000004",
+        "value": 16,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 6",
+        "steamid64": "76561198000000005",
+        "value": 12,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 7",
+        "steamid64": "not-a-steamid",
+        "value": 9,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 8",
+        "steamid64": "76561198000000007",
+        "value": 8,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 9",
+        "steamid64": "76561198000000008",
+        "value": 6,
+        "label": "rounds as warden"
+      },
+      {
+        "name": "Sample Player 10",
+        "steamid64": "76561198000000009",
+        "value": 5,
+        "label": "rounds as warden"
+      }
+    ],
+    "guard": [
+      {
+        "name": "Sample Player 1",
+        "steamid64": "76561198000000000",
+        "value": 230,
+        "label": "rebels killed"
+      },
+      {
+        "name": "<b>Sample tag test</b>",
+        "steamid64": "76561198000000001",
+        "value": 185,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 3 with a very long name that wraps",
+        "steamid64": "76561198000000002",
+        "value": 156,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 4",
+        "steamid64": "76561198000000003",
+        "value": 115,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 5",
+        "steamid64": "76561198000000004",
+        "value": 84,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 6",
+        "steamid64": "76561198000000005",
+        "value": 64,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 7",
+        "steamid64": "not-a-steamid",
+        "value": 56,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 8",
+        "steamid64": "76561198000000007",
+        "value": 46,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 9",
+        "steamid64": "76561198000000008",
+        "value": 36,
+        "label": "rebels killed"
+      },
+      {
+        "name": "Sample Player 10",
+        "steamid64": "76561198000000009",
+        "value": 31,
+        "label": "rebels killed"
+      }
+    ],
+    "prisoner": [
+      {
+        "name": "Sample Player 1",
+        "steamid64": "76561198000000000",
+        "value": 57,
+        "label": "guards killed"
+      },
+      {
+        "name": "<b>Sample tag test</b>",
+        "steamid64": "76561198000000001",
+        "value": 44,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 3 with a very long name that wraps",
+        "steamid64": "76561198000000002",
+        "value": 40,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 4",
+        "steamid64": "76561198000000003",
+        "value": 35,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 5",
+        "steamid64": "76561198000000004",
+        "value": 27,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 6",
+        "steamid64": "76561198000000005",
+        "value": 23,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 7",
+        "steamid64": "not-a-steamid",
+        "value": 19,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 8",
+        "steamid64": "76561198000000007",
+        "value": 18,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 9",
+        "steamid64": "76561198000000008",
+        "value": 16,
+        "label": "guards killed"
+      },
+      {
+        "name": "Sample Player 10",
+        "steamid64": "76561198000000009",
+        "value": 12,
+        "label": "guards killed"
+      }
+    ],
+    "lr": [
+      {
+        "name": "Sample Player 1",
+        "steamid64": "76561198000000000",
+        "value": 19,
+        "label": "last requests won"
+      },
+      {
+        "name": "<b>Sample tag test</b>",
+        "steamid64": "76561198000000001",
+        "value": 14,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 3 with a very long name that wraps",
+        "steamid64": "76561198000000002",
+        "value": 11,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 4",
+        "steamid64": "76561198000000003",
+        "value": 10,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 5",
+        "steamid64": "76561198000000004",
+        "value": 7,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 6",
+        "steamid64": "76561198000000005",
+        "value": 6,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 7",
+        "steamid64": "not-a-steamid",
+        "value": 4,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 8",
+        "steamid64": "76561198000000007",
+        "value": 4,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 9",
+        "steamid64": "76561198000000008",
+        "value": 3,
+        "label": "last requests won"
+      },
+      {
+        "name": "Sample Player 10",
+        "steamid64": "76561198000000009",
+        "value": 3,
+        "label": "last requests won"
+      }
+    ],
+    "playtime": [
+      {
+        "name": "Sample Player 1",
+        "steamid64": "76561198000000000",
+        "value": 112.5,
+        "label": "hours played"
+      },
+      {
+        "name": "<b>Sample tag test</b>",
+        "steamid64": "76561198000000001",
+        "value": 89.1,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 3 with a very long name that wraps",
+        "steamid64": "76561198000000002",
+        "value": 78.4,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 4",
+        "steamid64": "76561198000000003",
+        "value": 67.2,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 5",
+        "steamid64": "76561198000000004",
+        "value": 57.3,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 6",
+        "steamid64": "76561198000000005",
+        "value": 47.3,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 7",
+        "steamid64": "not-a-steamid",
+        "value": 43.2,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 8",
+        "steamid64": "76561198000000007",
+        "value": 40.5,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 9",
+        "steamid64": "76561198000000008",
+        "value": 33.6,
+        "label": "hours played"
+      },
+      {
+        "name": "Sample Player 10",
+        "steamid64": "76561198000000009",
+        "value": 29.3,
+        "label": "hours played"
+      }
+    ]
+  },
+  "maps": [
+    {
+      "name": "ba_iplay_jail",
+      "rounds": 81,
+      "guard_wins": 32,
+      "prisoner_wins": 49
+    },
+    {
+      "name": "ba_jail_electric_razor_v6_2012",
+      "rounds": 90,
+      "guard_wins": 51,
+      "prisoner_wins": 39
+    },
+    {
+      "name": "ba_jail_electric_vip_v2",
+      "rounds": 46,
+      "guard_wins": 17,
+      "prisoner_wins": 29
+    },
+    {
+      "name": "ba_jail_lockdown_final",
+      "rounds": 145,
+      "guard_wins": 84,
+      "prisoner_wins": 61
+    },
+    {
+      "name": "ba_jail_lunar_mkiif",
+      "rounds": 52,
+      "guard_wins": 29,
+      "prisoner_wins": 23
+    },
+    {
+      "name": "ba_jail_mars",
+      "rounds": 0,
+      "guard_wins": 0,
+      "prisoner_wins": 0
+    },
+    {
+      "name": "ba_jail_sand_v3",
+      "rounds": 156,
+      "guard_wins": 86,
+      "prisoner_wins": 70
+    },
+    {
+      "name": "jb_avalanche",
+      "rounds": 67,
+      "guard_wins": 24,
+      "prisoner_wins": 43
+    },
+    {
+      "name": "jb_carceris_final_fixed",
+      "rounds": 51,
+      "guard_wins": 30,
+      "prisoner_wins": 21
+    },
+    {
+      "name": "jb_italia_final",
+      "rounds": 93,
+      "guard_wins": 34,
+      "prisoner_wins": 59
+    },
+    {
+      "name": "jb_lego_jail_v4",
+      "rounds": 70,
+      "guard_wins": 26,
+      "prisoner_wins": 44
+    },
+    {
+      "name": "jb_minecraft_z_v5e",
+      "rounds": 110,
+      "guard_wins": 65,
+      "prisoner_wins": 45
+    },
+    {
+      "name": "jb_new_summer_v2",
+      "rounds": 47,
+      "guard_wins": 29,
+      "prisoner_wins": 18
+    },
+    {
+      "name": "jb_parabellum_xg_v1-1",
+      "rounds": 112,
+      "guard_wins": 46,
+      "prisoner_wins": 66
+    },
+    {
+      "name": "jb_skyscraper_jail_v2",
+      "rounds": 68,
+      "guard_wins": 43,
+      "prisoner_wins": 25
+    },
+    {
+      "name": "jb_space_jail_v1_fix2",
+      "rounds": 120,
+      "guard_wins": 45,
+      "prisoner_wins": 75
+    },
+    {
+      "name": "jb_spy_vs_spy_beta7",
+      "rounds": 113,
+      "guard_wins": 64,
+      "prisoner_wins": 49
+    },
+    {
+      "name": "jb_vipinthemix_v1_2",
+      "rounds": 46,
+      "guard_wins": 19,
+      "prisoner_wins": 27
+    }
+  ],
+  "totals": {
+    "players_seen": 812,
+    "rounds": 3400,
+    "hours_played": 5100
+  }
+}

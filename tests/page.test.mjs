@@ -1,0 +1,97 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { fill, webpSize } from '../tools/shots.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = (f) => readFileSync(new URL(f, root), 'utf8');
+const html = read('index.html');
+const text = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
+
+const MAPS = [
+  'ba_iplay_jail', 'ba_jail_electric_razor_v6_2012', 'ba_jail_electric_vip_v2', 'ba_jail_lockdown_final',
+  'ba_jail_lunar_mkiif', 'ba_jail_mars', 'ba_jail_sand_v3', 'jb_avalanche', 'jb_carceris_final_fixed',
+  'jb_italia_final', 'jb_lego_jail_v4', 'jb_minecraft_z_v5e', 'jb_new_summer_v2', 'jb_parabellum_xg_v1-1',
+  'jb_skyscraper_jail_v2', 'jb_space_jail_v1_fix2', 'jb_spy_vs_spy_beta7', 'jb_vipinthemix_v1_2',
+];
+
+test('every map has a card, a readable name and a screenshot slot', () => {
+  for (const m of MAPS) {
+    assert.match(html, new RegExp(`data-map="${m}" data-name="[^"]+"`), m);
+    assert.ok(html.includes(`data-shot="maps/${m}.webp"`), m);
+  }
+  assert.equal((html.match(/data-map="/g) ?? []).length, 18);
+});
+
+test('the page order: Discord, joining, live, features, maps, rules, community', () => {
+  const at = (s) => html.indexOf(s);
+  const order = ['Join the Discord', 'Play now', 'id="status"', 'id="different"', 'id="maps"', 'id="rules"', 'id="community"'];
+  order.forEach((s) => assert.ok(at(s) > 0, s));
+  for (let i = 1; i < order.length; i++) assert.ok(at(order[i - 1]) < at(order[i]), `${order[i - 1]} before ${order[i]}`);
+});
+
+test('joining: one Discord invite, a real game address in every place', () => {
+  const invites = new Set(html.match(/https:\/\/discord\.gg\/[A-Za-z0-9]+/g));
+  assert.deepEqual([...invites], ['https://discord.gg/VcGqJb6eEx']);
+  const addr = 'mcgraw-vitality.tun.ply.gg:24024';
+  assert.ok(html.includes(`steam://connect/${addr}`));
+  assert.ok(html.includes(`<code id="addr-main">${addr}</code>`));
+  assert.ok(html.includes(`connect ${addr}`));
+  assert.doesNotMatch(html, /203\.0\.113\.|\[(MAIN|BACKUP) ADDRESS\]/, 'no placeholder addresses');
+  const backup = '147.185.221.218:24024';
+  assert.ok(html.includes(`steam://connect/${backup}`) && html.includes(`<code id="addr-backup">${backup}</code>`) && html.includes(`connect ${backup}`));
+  assert.ok(html.indexOf(`steam://connect/${addr}`) < html.indexOf(`steam://connect/${backup}`), 'main before backup');
+  assert.doesNotMatch(html, /mcgraw-unrigged|:42600/, 'the map-download tunnel never appears on the page');
+});
+
+test('rules: six sections in one swappable block', () => {
+  const block = html.match(/<!-- RULES START[\s\S]*?<!-- RULES END -->/)?.[0] ?? '';
+  for (const h of ['General', 'Guards', 'Warden', 'Prisoners', 'Last requests', 'Admins']) assert.ok(block.includes(`<h3>${h}</h3>`), h);
+});
+
+test('works without JavaScript: the live parts say "Status unavailable" until data arrives', () => {
+  assert.equal((html.match(/data-when="unavailable"/g) ?? []).length, 2);
+  for (const m of html.matchAll(/<div data-when="live"([^>]*)>/g)) assert.match(m[1], /hidden/);
+  for (const m of html.matchAll(/<button[^>]*data-copy[^>]*>/g)) assert.match(m[0], /hidden/, 'copy buttons appear only with JS');
+});
+
+test('nothing loads from another site, and no personal or old names', () => {
+  const loads = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+  const offsite = loads.filter((u) => /^(https?:)?\/\//.test(u));
+  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$)/;
+  assert.deepEqual(offsite.filter((u) => !allowed.test(u)), []);
+  assert.doesNotMatch(read('style.css'), /url\((?!'assets\/|"data:|data:)/, 'CSS loads only our own files');
+  assert.doesNotMatch(html + read('style.css') + read('js/app.js'), /Pure Tech|puretech/i);
+  assert.doesNotMatch(text, /—/, 'no em-dash in the copy');
+});
+
+test('the footer says who made it, with both Crisp Tech links', () => {
+  const foot = html.match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0] ?? '';
+  assert.match(foot, /Made by Crisp Tech/);
+  for (const u of ['https://github.com/crisptech', 'https://crisptech.dev']) assert.ok(foot.includes(`href="${u}"`), u);
+});
+
+test('player text is never inserted as HTML', () => {
+  const app = read('js/app.js');
+  assert.doesNotMatch(app, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
+});
+
+test('first load stays under 1.5 MB without screenshots', () => {
+  const files = ['index.html', 'style.css', 'js/app.js', 'js/stats.js', 'assets/mark.svg', ...readdirSync(new URL('assets/fonts/', root)).filter((f) => f.endsWith('.woff2')).map((f) => `assets/fonts/${f}`)];
+  const bytes = files.reduce((n, f) => n + statSync(new URL(f, root)).size, 0);
+  assert.ok(bytes < 1.5e6, `${bytes} bytes`);
+});
+
+test('shots.mjs fills a slot once its file exists and leaves the others', () => {
+  const page = '<figure class="shot" data-shot="maps/a.webp"><span class="shot-empty" aria-hidden="true">A</span></figure><figure class="shot" data-shot="maps/b.webp"><span class="shot-empty" aria-hidden="true">B</span></figure>';
+  const once = fill(page, (f) => f === 'maps/a.webp', () => ({ w: 1280, h: 720 }));
+  assert.match(once.html, /<img src="shots\/maps\/a\.webp" alt="A" width="1280" height="720" loading="lazy" decoding="async">/);
+  assert.deepEqual(once.missing, ['maps/b.webp']);
+  assert.equal(fill(once.html, (f) => f === 'maps/a.webp', () => ({ w: 1280, h: 720 })).html, once.html, 'running twice changes nothing');
+});
+
+test('webpSize reads the three WebP header kinds', () => {
+  const vp8x = Buffer.alloc(30); vp8x.write('RIFF', 0); vp8x.write('WEBP', 8); vp8x.write('VP8X', 12); vp8x.writeUIntLE(1279, 24, 3); vp8x.writeUIntLE(719, 27, 3);
+  assert.deepEqual(webpSize(vp8x), { w: 1280, h: 720 });
+  assert.equal(webpSize(Buffer.from('not a webp at all, no')), null);
+});

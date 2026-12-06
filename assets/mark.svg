@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Crisp Jailbreak: a cell door, one bar broken and bent open. Drawn for this site. -->
+  <g id="m">
+    <rect width="32" height="32" fill="#232820"/>
+    <rect x="3" y="3" width="26" height="26" fill="none" stroke="#ffb000" stroke-width="2"/>
+    <path d="M9.5 4v24M14 4v24M23 4v24" stroke="#ffb000" stroke-width="2.4"/>
+    <path d="M18.5 4v8.5l3 3M18.5 28v-8.5l-3-3" fill="none" stroke="#ffb000" stroke-width="2.4"/>
+  </g>
+</svg>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisp Jailbreak: a Counter-Strike: Source jailbreak server</title>
+<meta name="description" content="Crisp Jailbreak is a Counter-Strike: Source jailbreak server. Join from your browser, see who is online, read the rules, report a player on Discord.">
+<meta name="theme-color" content="#1b1f17">
+<meta property="og:title" content="Crisp Jailbreak">
+<meta property="og:description" content="A Counter-Strike: Source jailbreak server. Wardens with lasers, a last-guard rule, reports with evidence.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#join">Skip to joining</a>
+
+<!-- Darkened screenshots behind the page. tools/shots.mjs fills data-shots from shots/bg-*.webp. -->
+<div class="backdrop" aria-hidden="true" data-shots=""></div>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <!-- Features, drawn for this page: 2 px strokes on a 24 grid, square ends like the game's own icons. -->
+  <symbol id="f-laser" viewBox="0 0 24 24"><path d="M3 21l6-6" stroke="currentColor" stroke-width="3"/><path d="M9 15L21 3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="19" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="f-warden" viewBox="0 0 24 24"><path d="M4 9l4 3 4-7 4 7 4-3-2 10H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M12 1v2M3 4l1.5 1.5M21 4l-1.5 1.5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="f-last" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M12 7v6M12 15.5v2" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="f-report" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="f-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.6 5.6l12.8 12.8" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="f-vote" viewBox="0 0 24 24"><path d="M4 20V12M9.3 20V6M14.6 20v-10M20 20V4" stroke="currentColor" stroke-width="3"/><path d="M2 21h20" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="f-fast" viewBox="0 0 24 24"><path d="M12 3v11M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/><path d="M4 20h16" stroke="currentColor" stroke-width="2"/><path d="M2 7h3M1 11h4" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="f-duel" viewBox="0 0 24 24"><path d="M3 6h9v3H7v4H4V9H3zM21 6h-9v3h5v4h3V9h1z" fill="currentColor"/><path d="M12 15v6" stroke="currentColor" stroke-width="2"/></symbol>
+  <!-- Kill-feed weapons: plain silhouettes drawn for this page, facing right like the feed's arrow of time. -->
+  <symbol id="w-pistol" viewBox="0 0 40 16"><path d="M3 3h33v5H21l-1.5 1.5V15h-6.5l1.5-6.5L13 8H9l-2 2H3z" fill="currentColor"/></symbol>
+  <symbol id="w-knife" viewBox="0 0 40 16"><path d="M2 9.5C10 9 18 7 26 5.5L27 11c-8 .2-17 .2-25-1.5zM27 6h11v5H27z" fill="currentColor"/></symbol>
+  <symbol id="w-rifle" viewBox="0 0 40 16"><path d="M1 6h7l1.5-2H31V2h2v2h6v3h-6v1h-4l-1 1.5V15h-3l-1-5.5h-4L17 14h-4l2.5-4.5H9V12H6V8.5H1z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Crisp Jailbreak, back to the top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="assets/mark.svg#m"/></svg>
+      <span class="brand-name">Crisp <b>Jailbreak</b></span>
+    </a>
+    <nav aria-label="On this page">
+      <a href="#status">Scoreboard</a>
+      <a href="#different">Features</a>
+      <a href="#maps">Maps</a>
+      <a href="#rules">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- The first screen is dressed as the game's main menu: logo and menu on the left, kill feed top right, HUD bottom right. -->
+<section class="screen" id="join">
+  <div class="wrap screen-in">
+    <div class="menu-side">
+      <h1 class="logo"><span class="logo-top">Crisp</span><span class="logo-main">Jailbreak</span><span class="logo-sub">Counter-Strike: Source jailbreak server</span></h1>
+
+      <ul class="menu">
+        <li class="menu-item">
+          <a class="menu-row go" href="https://discord.gg/VcGqJb6eEx"><svg aria-hidden="true"><use href="#i-chat"/></svg>Join the Discord</a>
+          <p class="menu-note">Report a player, appeal a ban, suggest a map.</p>
+          <p class="menu-note small">In game, type <kbd>!report</kbd>.</p>
+        </li>
+        <li class="menu-item">
+          <!-- ADDRESS: the game server's public UDP address (playit.gg tunnel). Change every copy on this page together. -->
+          <a class="menu-row aim" href="steam://connect/mcgraw-vitality.tun.ply.gg:24024"><svg aria-hidden="true"><use href="#i-play"/></svg>Play now</a>
+          <p class="menu-note">Opens Counter-Strike: Source and joins. Custom maps download automatically from our own server: the biggest, 41 MB, took 18 seconds in our test.</p>
+          <div class="addr"><code id="addr-main">mcgraw-vitality.tun.ply.gg:24024</code><button class="copy" type="button" data-copy="addr-main" hidden>Copy</button></div>
+          <p class="menu-note small">Or open the console (<kbd>~</kbd>) and type <code>connect mcgraw-vitality.tun.ply.gg:24024</code></p>
+          <!-- BACKUP: the same tunnel by its IP, for when a player's PC cannot look up the name. Tested 2026-12-06. -->
+          <div class="backup">
+            <p class="backup-head">Backup address</p>
+            <p class="menu-note small">Main address not working? Use this one.</p>
+            <a class="backup-link aim" href="steam://connect/147.185.221.218:24024">Join the backup</a>
+            <div class="addr"><code id="addr-backup">147.185.221.218:24024</code><button class="copy" type="button" data-copy="addr-backup" hidden>Copy</button></div>
+            <p class="menu-note small">Or in the console: <code>connect 147.185.221.218:24024</code></p>
+          </div>
+        </li>
+        <li class="menu-item quiet"><a class="menu-row" href="#status">Scoreboard</a></li>
+        <li class="menu-item quiet"><a class="menu-row" href="#maps">Maps</a></li>
+        <li class="menu-item quiet"><a class="menu-row" href="#rules">Rules</a></li>
+      </ul>
+    </div>
+
+    <ol class="feed" aria-hidden="true">
+      <li><b class="ct">Warden</b><svg><use href="#w-pistol"/></svg><b class="t">Rebel</b></li>
+      <li><b class="t">Prisoner</b><svg><use href="#w-knife"/></svg><b class="ct">Last guard</b></li>
+      <li><b class="ct">Guard</b><svg><use href="#w-rifle"/></svg><b class="t">Escapee</b></li>
+    </ol>
+
+    <div class="hud" data-online="">
+      <p class="hud-off" data-when="unavailable">Status unavailable <span class="last-seen" data-field="last-seen" hidden></span></p>
+      <div class="hud-on" data-when="live" hidden>
+        <p class="hud-state"><span class="dot"></span><span data-field="state">Online</span><span class="sample-tag" data-when="sample" hidden>Sample data</span></p>
+        <p class="hud-count"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 22c0-5 3.5-8 8-8s8 3 8 8z" fill="currentColor"/></svg><span class="num" data-field="players">0</span><span class="sep" aria-hidden="true"></span><span class="num dim" data-field="max">0</span><span class="sr-only"> players</span></p>
+        <p class="hud-map">Map: <b data-field="map"></b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="status" aria-labelledby="status-h">
+  <h2 class="sect" id="status-h">Scoreboard</h2>
+  <div class="scoreboard">
+    <div class="sb-head">
+      <p class="sb-name">Crisp Jailbreak</p>
+      <p class="sb-meta" data-when="live" hidden><span data-field="mapfile"></span><span class="sb-players"><span data-field="players">0</span>/<span data-field="max">0</span></span></p>
+    </div>
+    <p class="sb-off" data-when="unavailable">Status unavailable. <span data-field="last-seen" hidden></span></p>
+    <div data-when="live" hidden>
+      <div class="tabs" role="tablist" aria-label="Leaderboards"></div>
+      <p class="score-unit" aria-hidden="true" data-field="label"></p>
+      <div class="score" role="tabpanel" id="score-panel" tabindex="0">
+        <table>
+          <thead><tr><th scope="col" class="rank">#</th><th scope="col">Name</th><th scope="col" class="num"><span class="unit-long" data-field="label"></span><span class="unit-short">Score</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="sb-foot"><span><b data-field="players_seen"></b> players seen</span><span><b data-field="rounds"></b> rounds</span><span><b data-field="hours_played"></b> hours played</span><span class="sb-updated">Updated <span data-field="updated"></span></span></p>
+    </div>
+  </div>
+</section>
+
+<div class="round-end t" aria-hidden="true"><span>Prisoners win</span></div>
+
+<section class="wrap" id="different" aria-labelledby="diff-h">
+  <h2 class="sect" id="diff-h">What makes it different</h2>
+  <ol class="buy">
+    <li><span class="key">1</span><svg aria-hidden="true"><use href="#f-laser"/></svg><div><h3>Warden laser</h3><p>The warden points a laser everyone sees, paints lines that fade, and drops coloured circles to send prisoners to. 10 colours, 3 styles.</p></div></li>
+    <li><span class="key">2</span><svg aria-hidden="true"><use href="#f-warden"/></svg><div><h3>The warden's entrance</h3><p>A new warden arrives with a gold flash, thunder, a NEW WARDEN title and a gold glow above their head.</p></div></li>
+    <li><span class="key">3</span><svg aria-hidden="true"><use href="#f-last"/></svg><div><h3>Last guard</h3><p>When one guard is left, every prisoner becomes a rebel and the guard gets a small boost. Fight to the finish.</p></div></li>
+    <li><span class="key">4</span><svg aria-hidden="true"><use href="#f-report"/></svg><div><h3><kbd>!report</kbd> with evidence</h3><p>Reports carry who hit whom, when, and whether they were a rebel, and go straight to staff on Discord.</p></div></li>
+    <li><span class="key">5</span><svg aria-hidden="true"><use href="#f-ban"/></svg><div><h3>CT bans</h3><p>Guards who break the rules lose the right to play guard.</p></div></li>
+    <li><span class="key">6</span><svg aria-hidden="true"><use href="#f-vote"/></svg><div><h3>Map vote</h3><p>At the end of a map, vote from up to 10 maps with a live count on screen.</p></div></li>
+    <li><span class="key">7</span><svg aria-hidden="true"><use href="#f-fast"/></svg><div><h3>Fast downloads</h3><p>Maps come from our own download server, not the game's slow built-in transfer. The biggest, 41 MB, took 18 seconds in our test.</p></div></li>
+    <li><span class="key">8</span><svg aria-hidden="true"><use href="#f-duel"/></svg><div><h3>Last requests</h3><p>The last prisoner standing picks a duel against a guard (SM_Hosties).</p></div></li>
+  </ol>
+</section>
+
+<div class="round-end ct" aria-hidden="true"><span>Guards win</span></div>
+
+<section class="wrap" id="maps" aria-labelledby="maps-h">
+  <h2 class="sect" id="maps-h">Maps <span>18 in the rotation</span></h2>
+  <!-- One card per map. data-shot is the screenshot slot; tools/shots.mjs puts the picture in once the file exists. -->
+  <ul class="maps">
+    <li data-map="jb_avalanche" data-name="Avalanche"><figure class="shot" data-shot="maps/jb_avalanche.webp"><span class="shot-empty" aria-hidden="true">Avalanche</span></figure><h3>Avalanche</h3><p class="file">jb_<wbr>avalanche</p><div class="wins" hidden></div></li>
+    <li data-map="jb_carceris_final_fixed" data-name="Carceris"><figure class="shot" data-shot="maps/jb_carceris_final_fixed.webp"><span class="shot-empty" aria-hidden="true">Carceris</span></figure><h3>Carceris</h3><p class="file">jb_<wbr>carceris_<wbr>final_<wbr>fixed</p><div class="wins" hidden></div></li>
+    <li data-map="ba_jail_electric_razor_v6_2012" data-name="Electric Razor"><figure class="shot" data-shot="maps/ba_jail_electric_razor_v6_2012.webp"><span class="shot-empty" aria-hidden="true">Electric Razor</span></figure><h3>Electric Razor</h3><p class="file">ba_<wbr>jail_<wbr>electric_<wbr>razor_<wbr>v6_<wbr>2012</p><div class="wins" hidden></div></li>
+    <li data-map="ba_jail_electric_vip_v2" data-name="Electric VIP"><figure class="shot" data-shot="maps/ba_jail_electric_vip_v2.webp"><span class="shot-empty" aria-hidden="true">Electric VIP</span></figure><h3>Electric VIP</h3><p class="file">ba_<wbr>jail_<wbr>electric_<wbr>vip_<wbr>v2</p><div class="wins" hidden></div></li>
+    <li data-map="ba_iplay_jail" data-name="iPlay Jail"><figure class="shot" data-shot="maps/ba_iplay_jail.webp"><span class="shot-empty" aria-hidden="true">iPlay Jail</span></figure><h3>iPlay Jail</h3><p class="file">ba_<wbr>iplay_<wbr>jail</p><div class="wins" hidden></div></li>
+    <li data-map="jb_italia_final" data-name="Italia"><figure class="shot" data-shot="maps/jb_italia_final.webp"><span class="shot-empty" aria-hidden="true">Italia</span></figure><h3>Italia</h3><p class="file">jb_<wbr>italia_<wbr>final</p><div class="wins" hidden></div></li>
+    <li data-map="jb_lego_jail_v4" data-name="Lego Jail"><figure class="shot" data-shot="maps/jb_lego_jail_v4.webp"><span class="shot-empty" aria-hidden="true">Lego Jail</span></figure><h3>Lego Jail</h3><p class="file">jb_<wbr>lego_<wbr>jail_<wbr>v4</p><div class="wins" hidden></div></li>
+    <li data-map="ba_jail_lockdown_final" data-name="Lockdown"><figure class="shot" data-shot="maps/ba_jail_lockdown_final.webp"><span class="shot-empty" aria-hidden="true">Lockdown</span></figure><h3>Lockdown</h3><p class="file">ba_<wbr>jail_<wbr>lockdown_<wbr>final</p><div class="wins" hidden></div></li>
+    <li data-map="ba_jail_lunar_mkiif" data-name="Lunar"><figure class="shot" data-shot="maps/ba_jail_lunar_mkiif.webp"><span class="shot-empty" aria-hidden="true">Lunar</span></figure><h3>Lunar</h3><p class="file">ba_<wbr>jail_<wbr>lunar_<wbr>mkiif</p><div class="wins" hidden></div></li>
+    <li data-map="ba_jail_mars" data-name="Mars"><figure class="shot" data-shot="maps/ba_jail_mars.webp"><span class="shot-empty" aria-hidden="true">Mars</span></figure><h3>Mars</h3><p class="file">ba_<wbr>jail_<wbr>mars</p><div class="wins" hidden></div></li>
+    <li data-map="jb_minecraft_z_v5e" data-name="Minecraft Z"><figure class="shot" data-shot="maps/jb_minecraft_z_v5e.webp"><span class="shot-empty" aria-hidden="true">Minecraft Z</span></figure><h3>Minecraft Z</h3><p class="file">jb_<wbr>minecraft_<wbr>z_<wbr>v5e</p><div class="wins" hidden></div></li>
+    <li data-map="jb_new_summer_v2" data-name="New Summer"><figure class="shot" data-shot="maps/jb_new_summer_v2.webp"><span class="shot-empty" aria-hidden="true">New Summer</span></figure><h3>New Summer</h3><p class="file">jb_<wbr>new_<wbr>summer_<wbr>v2</p><div class="wins" hidden></div></li>
+    <li data-map="jb_parabellum_xg_v1-1" data-name="Parabellum XG"><figure class="shot" data-shot="maps/jb_parabellum_xg_v1-1.webp"><span class="shot-empty" aria-hidden="true">Parabellum XG</span></figure><h3>Parabellum XG</h3><p class="file">jb_<wbr>parabellum_<wbr>xg_<wbr>v1-1</p><div class="wins" hidden></div></li>
+    <li data-map="ba_jail_sand_v3" data-name="Sand"><figure class="shot" data-shot="maps/ba_jail_sand_v3.webp"><span class="shot-empty" aria-hidden="true">Sand</span></figure><h3>Sand</h3><p class="file">ba_<wbr>jail_<wbr>sand_<wbr>v3</p><div class="wins" hidden></div></li>
+    <li data-map="jb_skyscraper_jail_v2" data-name="Skyscraper Jail"><figure class="shot" data-shot="maps/jb_skyscraper_jail_v2.webp"><span class="shot-empty" aria-hidden="true">Skyscraper Jail</span></figure><h3>Skyscraper Jail</h3><p class="file">jb_<wbr>skyscraper_<wbr>jail_<wbr>v2</p><div class="wins" hidden></div></li>
+    <li data-map="jb_space_jail_v1_fix2" data-name="Space Jail"><figure class="shot" data-shot="maps/jb_space_jail_v1_fix2.webp"><span class="shot-empty" aria-hidden="true">Space Jail</span></figure><h3>Space Jail</h3><p class="file">jb_<wbr>space_<wbr>jail_<wbr>v1_<wbr>fix2</p><div class="wins" hidden></div></li>
+    <li data-map="jb_spy_vs_spy_beta7" data-name="Spy vs Spy"><figure class="shot" data-shot="maps/jb_spy_vs_spy_beta7.webp"><span class="shot-empty" aria-hidden="true">Spy vs Spy</span></figure><h3>Spy vs Spy</h3><p class="file">jb_<wbr>spy_<wbr>vs_<wbr>spy_<wbr>beta7</p><div class="wins" hidden></div></li>
+    <li data-map="jb_vipinthemix_v1_2" data-name="VIP in the Mix"><figure class="shot" data-shot="maps/jb_vipinthemix_v1_2.webp"><span class="shot-empty" aria-hidden="true">VIP in the Mix</span></figure><h3>VIP in the Mix</h3><p class="file">jb_<wbr>vipinthemix_<wbr>v1_<wbr>2</p><div class="wins" hidden></div></li>
+  </ul>
+</section>
+
+<section class="wrap" id="rules" aria-labelledby="rules-h">
+  <h2 class="sect" id="rules-h">Rules</h2>
+  <div class="panel motd">
+    <p class="title" aria-hidden="true">Message of the day</p>
+    <div class="motd-page" tabindex="0" aria-label="Server rules">
+      <!-- RULES START: the whole rules text lives between these two lines. Swap it in one piece. -->
+      <p class="draft">Draft. The final rules are on their way; until then, staff decide.</p>
+      <h3>General</h3>
+      <ul>
+        <li>Respect other players. No slurs, no harassment, no spamming voice or chat.</li>
+        <li>No cheats, scripts or exploits. Found a bug? Tell staff instead of using it.</li>
+        <li>Admins have the last word in game. Disagree later, in Discord.</li>
+      </ul>
+      <h3>Guards</h3>
+      <ul>
+        <li>Follow the warden's orders and shoot only rebels, or prisoners who break an order.</li>
+        <li>No camping in the armoury or in vents.</li>
+        <li>Breaking these gets a CT ban.</li>
+      </ul>
+      <h3>Warden</h3>
+      <ul>
+        <li>Give clear orders, one at a time, and give prisoners time to follow them.</li>
+        <li>No orders made to trick prisoners into dying.</li>
+      </ul>
+      <h3>Prisoners</h3>
+      <ul>
+        <li>Follow the warden's orders or you are a rebel.</li>
+        <li>Rebels can be killed by any guard.</li>
+      </ul>
+      <h3>Last requests</h3>
+      <ul>
+        <li>The last prisoner alive may ask for a last request.</li>
+        <li>Once it starts, nobody else joins the duel.</li>
+      </ul>
+      <h3>Admins</h3>
+      <ul>
+        <li>Admins explain a punishment when asked.</li>
+        <li>Appeals go to <b>#jailbreak-reports</b> on Discord, never to an admin's private messages.</li>
+      </ul>
+      <!-- RULES END -->
+    </div>
+    <p class="motd-foot"><a class="btn" href="https://discord.gg/VcGqJb6eEx">Ask about a rule on Discord</a></p>
+  </div>
+</section>
+
+<section class="wrap" id="community" aria-labelledby="comm-h">
+  <h2 class="sect" id="comm-h">Community</h2>
+  <p class="intro">Everything happens on our Discord. There is no forum on this site.</p>
+  <ul class="channels">
+    <li><a href="https://discord.gg/VcGqJb6eEx"><b>#jailbreak-reports</b><span>Report a player or appeal a ban. You open a private thread that only you and staff can see.</span></a></li>
+    <li><a href="https://discord.gg/VcGqJb6eEx"><b>#jailbreak</b><span>Find a game, talk about it, suggest a change or ask for a map.</span></a></li>
+    <li><a href="https://discord.gg/VcGqJb6eEx"><b>#jailbreak-announcements</b><span>Updates, events and downtime.</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Crisp Jailbreak is run by Crisp Tech.</p>
+    <p class="made"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="assets/mark.svg#m"/></svg><span>Made by Crisp Tech</span><a href="https://github.com/crisptech">github.com/crisptech</a><a href="https://crisptech.dev">crisptech.dev</a></p>
+    <p class="small">Not made by or affiliated with Valve. Counter-Strike and Source are trademarks of Valve Corporation. Fonts: <a href="assets/fonts/archivo-OFL.txt">Archivo, SIL Open Font License</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
