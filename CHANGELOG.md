@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-06)
+
+- New: the kill feed moves. A kill comes in every few seconds and fades out like in the game, and now and then one is a joke ("AFK in armory", "the soccer ball" killing the Warden). It stops when you scroll away or switch tabs, and stays still if your system asks for less motion.
+- New: Last guard now says what the server does: an adrenaline rush of 20% more speed for 12 seconds, 8% for the rest of the round, 25 more health (up to 125) and a heartbeat only the guard hears.
+- Ready for later: if the game server ever sends who is on or more about itself, the player count opens a panel with the players (team, kills, deaths, time on) and server details, and the kill feed shows real kills. Until then the count is just a number.
+- Changed: the current map shows as its file name ("Map: ba_iplay_jail"), the way players know it, without the .bsp ending.
+- Changed: on tablets and computers, the server status, player count and current map sit at the top right of the first screen (they were at the bottom right), with the kill feed under them.
+
 ## 0.2.1 (2026-12-06)
 
 - Fixed: Play now and Join the backup never joined. Steam checks a join link against its own server list, which has nothing at our address, and gave up after about 25 seconds (3 of 3 tries). The buttons now start Counter-Strike: Source with the connect command instead: with the game open they joined in 1 to 4 seconds (4 of 4 tries).

@@ -48,6 +48,11 @@ test('joining: one Discord invite, a real game address in every place', () => {
   assert.doesNotMatch(html, /mcgraw-unrigged|:42600/, 'the map-download tunnel never appears on the page');
 });
 
+test('last guard says what the game does, in the numbers the server measured', () => {
+  assert.match(text, /adrenaline rush: 20% faster for 12 seconds, 8% faster for the rest of the round, 25 more health \(up to 125\)/);
+  assert.doesNotMatch(text, /small boost/);
+});
+
 test('rules: six sections in one swappable block', () => {
   const block = html.match(/<!-- RULES START[\s\S]*?<!-- RULES END -->/)?.[0] ?? '';
   for (const h of ['General', 'Guards', 'Warden', 'Prisoners', 'Last requests', 'Admins']) assert.ok(block.includes(`<h3>${h}</h3>`), h);

@@ -38,6 +38,12 @@ The game server's exporter publishes `stats.json` to its own small repo, `crispt
 
 Each leaderboard row is `{ "name", "steamid64", "value", "label" }`, at most 10, already sorted. Names are shown as text only and link to the player's Steam profile when the SteamID64 is valid.
 
+Optional fields; the page leaves out whatever is missing:
+
+- `server.map_started`, `server.started` (ISO times: how long the map and the server have been up), `server.round` (rounds on this map), `server.next_map`, `server.bots`, `server.tickrate`. Shown in the panel that opens from the player count.
+- `players_online`: `[{ "name", "steamid64", "team": "ct" | "t" | "spec", "score", "deaths", "time_s", "warden", "alive" }]`, the panel's list of who is on. Without it the panel says how many are on but not who.
+- `feed`: `[{ "at", "killer", "killer_team", "victim", "victim_team", "weapon", "headshot" }]`, the last few kills (`killer` "" for a world death; `weapon` as the game names it). The kill feed plays those from the last 15 minutes first. Without them it shows made-up role-on-role kills with a joke now and then (`JOKES` in `js/feed.js`); it is decoration, hidden from screen readers.
+
 ## Run and test
 
 ```powershell

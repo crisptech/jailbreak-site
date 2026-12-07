@@ -34,6 +34,9 @@
   <!-- Kill-feed weapons: plain silhouettes drawn for this page, facing right like the feed's arrow of time. -->
   <symbol id="w-pistol" viewBox="0 0 40 16"><path d="M3 3h33v5H21l-1.5 1.5V15h-6.5l1.5-6.5L13 8H9l-2 2H3z" fill="currentColor"/></symbol>
   <symbol id="w-knife" viewBox="0 0 40 16"><path d="M2 9.5C10 9 18 7 26 5.5L27 11c-8 .2-17 .2-25-1.5zM27 6h11v5H27z" fill="currentColor"/></symbol>
+  <symbol id="w-nade" viewBox="0 0 40 16"><path d="M20 4.5a5.5 5.5 0 1 0 0.01 0zM18 1h5v3h-5zM23 2l7-1.5v2L23.5 4z" fill="currentColor"/></symbol>
+  <symbol id="w-world" viewBox="0 0 40 16"><path fill-rule="evenodd" d="M20 1c-4.4 0-7.5 2.8-7.5 6.3 0 2.1 1 3.6 2.5 4.5V15h10v-3.2c1.5-.9 2.5-2.4 2.5-4.5C27.5 3.8 24.4 1 20 1zM17 6.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4zM23 6.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 1 0 0-3.4z" fill="currentColor"/></symbol>
+  <symbol id="w-hs" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 1.5a6 6 0 1 0 0 12 6 6 0 1 0 0-12zM9.8 4.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 1 0 0-3.2z" fill="currentColor"/></symbol>
   <symbol id="w-rifle" viewBox="0 0 40 16"><path d="M1 6h7l1.5-2H31V2h2v2h6v3h-6v1h-4l-1 1.5V15h-3l-1-5.5h-4L17 14h-4l2.5-4.5H9V12H6V8.5H1z" fill="currentColor"/></symbol>
 </svg>
 
@@ -98,8 +101,16 @@
       <p class="hud-off" data-when="unavailable">Status unavailable <span class="last-seen" data-field="last-seen" hidden></span></p>
       <div class="hud-on" data-when="live" hidden>
         <p class="hud-state"><span class="dot"></span><span data-field="state">Online</span><span class="sample-tag" data-when="sample" hidden>Sample data</span></p>
-        <p class="hud-count"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 22c0-5 3.5-8 8-8s8 3 8 8z" fill="currentColor"/></svg><span class="num" data-field="players">0</span><span class="sep" aria-hidden="true"></span><span class="num dim" data-field="max">0</span><span class="sr-only"> players</span></p>
+        <button class="hud-count" type="button" aria-expanded="false" aria-controls="server-panel"><span class="hud-nums"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 22c0-5 3.5-8 8-8s8 3 8 8z" fill="currentColor"/></svg><span class="num" data-field="players">0</span><span class="sep" aria-hidden="true"></span><span class="num dim" data-field="max">0</span><span class="sr-only"> players</span></span><span class="hud-more">Who's on</span></button>
         <p class="hud-map">Map: <b data-field="map"></b></p>
+        <!-- Filled from stats.json by js/app.js: who is on (players_online), then whatever the server sends about itself. -->
+        <div class="server-panel" id="server-panel" hidden>
+          <p class="sp-head">On the server now</p>
+          <table class="sp-players" hidden><thead><tr><th scope="col">Player</th><th scope="col">Kills</th><th scope="col">Deaths</th><th scope="col">Time on</th></tr></thead><tbody></tbody></table>
+          <p class="sp-note" hidden></p>
+          <dl class="sp-details"></dl>
+          <p class="sp-updated">Updated <span data-field="updated"></span></p>
+        </div>
       </div>
     </div>
   </div>
@@ -135,7 +146,7 @@
   <ol class="buy">
     <li><span class="key">1</span><svg aria-hidden="true"><use href="#f-laser"/></svg><div><h3>Warden laser</h3><p>The warden points a laser everyone sees, paints lines that fade, and drops coloured circles to send prisoners to. 10 colours, 3 styles.</p></div></li>
     <li><span class="key">2</span><svg aria-hidden="true"><use href="#f-warden"/></svg><div><h3>The warden's entrance</h3><p>A new warden arrives with a gold flash, thunder, a NEW WARDEN title and a gold glow above their head.</p></div></li>
-    <li><span class="key">3</span><svg aria-hidden="true"><use href="#f-last"/></svg><div><h3>Last guard</h3><p>When one guard is left, every prisoner becomes a rebel and the guard gets a small boost. Fight to the finish.</p></div></li>
+    <li><span class="key">3</span><svg aria-hidden="true"><use href="#f-last"/></svg><div><h3>Last guard</h3><p>When one guard is left, every prisoner becomes a rebel and the guard gets an adrenaline rush: 20% faster for 12 seconds, 8% faster for the rest of the round, 25 more health (up to 125) and a heartbeat only they can hear. Everyone else gets an alarm. Once a round.</p></div></li>
     <li><span class="key">4</span><svg aria-hidden="true"><use href="#f-report"/></svg><div><h3><kbd>!report</kbd> with evidence</h3><p>Reports carry who hit whom, when, and whether they were a rebel, and go straight to staff on Discord.</p></div></li>
     <li><span class="key">5</span><svg aria-hidden="true"><use href="#f-ban"/></svg><div><h3>CT bans</h3><p>Guards who break the rules lose the right to play guard.</p></div></li>
     <li><span class="key">6</span><svg aria-hidden="true"><use href="#f-vote"/></svg><div><h3>Map vote</h3><p>At the end of a map, vote from up to 10 maps with a live count on screen.</p></div></li>

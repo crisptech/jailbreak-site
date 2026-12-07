@@ -5,7 +5,12 @@
     "online": true,
     "map": "jb_vipinthemix_v1_2",
     "players": 14,
-    "max_players": 32
+    "max_players": 32,
+    "map_started": "2026-12-06T17:38:00Z",
+    "round": 7,
+    "next_map": "jb_minecraft_z_v5e",
+    "started": "2026-12-05T09:10:00Z",
+    "tickrate": 66
   },
   "leaderboards": {
     "warden": [
@@ -433,5 +438,185 @@
     "players_seen": 812,
     "rounds": 3400,
     "hours_played": 5100
-  }
+  },
+  "players_online": [
+    {
+      "name": "Sample Guard 1",
+      "steamid64": "76561198000000000",
+      "team": "ct",
+      "score": 14,
+      "deaths": 3,
+      "time_s": 3900,
+      "warden": true,
+      "alive": true
+    },
+    {
+      "name": "Sample Guard 2",
+      "steamid64": "76561198000000001",
+      "team": "ct",
+      "score": 9,
+      "deaths": 5,
+      "time_s": 2100,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Guard 3 with a long name that wraps",
+      "steamid64": "76561198000000002",
+      "team": "ct",
+      "score": 6,
+      "deaths": 6,
+      "time_s": 1300,
+      "warden": false,
+      "alive": false
+    },
+    {
+      "name": "Sample Guard 4",
+      "steamid64": "not-a-steamid",
+      "team": "ct",
+      "score": 2,
+      "deaths": 4,
+      "time_s": 600,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Prisoner 1",
+      "steamid64": "76561198000000004",
+      "team": "t",
+      "score": 7,
+      "deaths": 9,
+      "time_s": 5400,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "<b>Sample tag test</b>",
+      "steamid64": "76561198000000005",
+      "team": "t",
+      "score": 5,
+      "deaths": 8,
+      "time_s": 1700,
+      "warden": false,
+      "alive": false
+    },
+    {
+      "name": "Sample Prisoner 3",
+      "steamid64": "76561198000000006",
+      "team": "t",
+      "score": 4,
+      "deaths": 7,
+      "time_s": 900,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Prisoner 4",
+      "steamid64": "76561198000000007",
+      "team": "t",
+      "score": 3,
+      "deaths": 10,
+      "time_s": 4200,
+      "warden": false,
+      "alive": false
+    },
+    {
+      "name": "Sample Prisoner 5",
+      "steamid64": "76561198000000008",
+      "team": "t",
+      "score": 3,
+      "deaths": 6,
+      "time_s": 300,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Prisoner 6",
+      "steamid64": "76561198000000009",
+      "team": "t",
+      "score": 2,
+      "deaths": 7,
+      "time_s": 2500,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Prisoner 7",
+      "steamid64": "76561198000000010",
+      "team": "t",
+      "score": 1,
+      "deaths": 5,
+      "time_s": 1100,
+      "warden": false,
+      "alive": false
+    },
+    {
+      "name": "Sample Prisoner 8",
+      "steamid64": "76561198000000011",
+      "team": "t",
+      "score": 0,
+      "deaths": 3,
+      "time_s": 40,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Prisoner 9",
+      "steamid64": "76561198000000012",
+      "team": "t",
+      "score": 0,
+      "deaths": 2,
+      "time_s": 700,
+      "warden": false,
+      "alive": true
+    },
+    {
+      "name": "Sample Spectator",
+      "steamid64": "76561198000000013",
+      "team": "spec",
+      "score": 0,
+      "deaths": 0,
+      "time_s": 200,
+      "warden": false,
+      "alive": false
+    }
+  ],
+  "feed": [
+    {
+      "at": "2026-12-06T17:50:10Z",
+      "killer": "Sample Guard 1",
+      "killer_team": "ct",
+      "victim": "Sample Prisoner 4",
+      "victim_team": "t",
+      "weapon": "deagle",
+      "headshot": true
+    },
+    {
+      "at": "2026-12-06T17:51:14Z",
+      "killer": "Sample Prisoner 1",
+      "killer_team": "t",
+      "victim": "Sample Guard 3 with a long name that wraps",
+      "victim_team": "ct",
+      "weapon": "knife",
+      "headshot": false
+    },
+    {
+      "at": "2026-12-06T17:52:18Z",
+      "killer": "",
+      "killer_team": "",
+      "victim": "Sample Prisoner 7",
+      "victim_team": "t",
+      "weapon": "worldspawn",
+      "headshot": false
+    },
+    {
+      "at": "2026-12-06T17:53:22Z",
+      "killer": "Sample Guard 2",
+      "killer_team": "ct",
+      "victim": "<b>Sample tag test</b>",
+      "victim_team": "t",
+      "weapon": "m4a1",
+      "headshot": false
+    }
+  ]
 }

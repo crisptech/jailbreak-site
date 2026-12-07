@@ -147,18 +147,48 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .dot { width: 10px; height: 10px; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
 .hud[data-online='false'] .dot { background: var(--t); box-shadow: none; }
 .sample-tag { padding: 2px 8px; border: 1px dashed var(--amber); color: var(--amber); font-size: 0.72rem; }
-.hud-count { display: flex; align-items: center; gap: 10px; margin-top: 8px; color: rgba(255, 176, 0, 0.95); }
-.hud-count svg { width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(255, 176, 0, 0.5)); }
+/* the player count is a button: it opens who is on and what the server says about itself */
+.hud-count { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 8px; padding: 2px 0; border: 0; background: none; font: inherit; color: rgba(255, 176, 0, 0.95); cursor: pointer; }
+.hud-nums { display: flex; align-items: center; gap: 10px; }
+.hud-more { display: inline-flex; align-items: center; gap: 6px; font: 700 0.82rem/1.2 var(--head); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber-text); border-bottom: 1px dashed currentColor; }
+.hud-more::after { content: ''; border: 4px solid transparent; border-top: 5px solid currentColor; border-bottom-width: 0; transition: transform 0.15s; }
+.hud-count[aria-expanded='true'] .hud-more::after { transform: rotate(180deg); }
+.hud-count:hover .hud-more { color: #fff; }
+.hud-nums svg { width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(255, 176, 0, 0.5)); }
 .hud-count .num { font: 800 4rem/0.9 var(--head); font-stretch: 85%; font-variant-numeric: tabular-nums; text-shadow: 0 0 6px rgba(255, 176, 0, 0.55), 0 0 22px rgba(255, 130, 0, 0.28); }
 .hud-count .num.dim { font-size: 2.4rem; opacity: 0.7; }
 .hud-count .sep { width: 3px; height: 3rem; background: rgba(255, 176, 0, 0.55); box-shadow: 0 0 8px rgba(255, 176, 0, 0.4); }
 .hud-map { margin-top: 8px; color: var(--dim); }
 .hud-map b { color: #fff; }
+.server-panel { width: min(24rem, 100%); margin-top: 10px; padding: 10px 12px 12px; border: 1px solid var(--edge-soft); background: rgba(10, 12, 8, 0.9); text-align: left; font-size: 0.88rem; }
+.sp-head { font: 700 0.95rem/1.2 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em; color: var(--title); }
+.sp-players { width: 100%; margin-top: 6px; border-collapse: collapse; }
+.sp-players th { padding: 4px 6px; text-align: left; font: 600 0.72rem/1.2 var(--head); text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); border-bottom: 1px solid var(--edge-soft); }
+.sp-players th:not(:first-child), .sp-players .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-players td { padding: 4px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.sp-players .who { overflow-wrap: anywhere; }
+.sp-players .who a { color: inherit; }
+.sp-players .num { color: var(--text); }
+.sp-tag { margin-left: 2px; padding: 0 4px; border: 1px solid currentColor; font: 700 0.68rem/1.4 var(--head); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.sp-tag.dead { color: var(--dim); }
+.sp-note { margin-top: 6px; color: var(--text); }
+.sp-details { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--edge-soft); }
+.sp-details dt { color: var(--dim); }
+.sp-details dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.sp-updated { margin-top: 8px; font-size: 0.78rem; color: var(--dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; justify-items: end; }
-.feed li { display: flex; align-items: center; gap: 8px; padding: 3px 10px; background: rgba(0, 0, 0, 0.6); font: 700 0.82rem/1.3 var(--body); }
+/* room for four lines, so the feed changing never moves anything around it */
+.feed { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; justify-items: end; align-content: start; min-height: 104px; }
+.feed li { display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 3px 10px; background: rgba(0, 0, 0, 0.6); font: 700 0.82rem/1.3 var(--body); white-space: nowrap; }
+/* a long player name is cut short, so one line never widens the column or wraps */
+.feed b { min-width: 0; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }
+.feed svg { flex: none; }
 .feed svg { width: 40px; height: 16px; color: #eee; }
+.feed svg.hs { width: 16px; margin-left: -4px; }
+.feed li.in { animation: feed-in 0.3s ease-out; }
+.feed li.out { opacity: 0; transition: opacity 0.5s; }
+@keyframes feed-in { from { opacity: 0; transform: translateX(14px); } }
 .ct { color: var(--ct); }
 .t { color: var(--t); }
 
@@ -257,11 +287,13 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
   .bar nav { display: none; }
 }
 @media (min-width: 700px) {
-  .screen-in { min-height: calc(100svh - 48px); grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; grid-template-areas: 'menu feed' 'menu .' 'menu hud'; padding: 28px 0 32px; }
+  .screen-in { min-height: calc(100svh - 48px); grid-template-columns: minmax(0, 1fr) clamp(16rem, 34vw, 24rem); grid-template-rows: auto auto 1fr; grid-template-areas: 'menu hud' 'menu feed' 'menu .'; padding: 28px 0 32px; }
   .menu-side { grid-area: menu; align-self: center; }
   .feed { grid-area: feed; }
-  .hud { grid-area: hud; text-align: right; }
-  .hud-state, .hud-count { justify-content: flex-end; }
+  .hud { grid-area: hud; align-self: start; text-align: right; }
+  .hud-state, .hud-nums { justify-content: flex-end; }
+  .hud-count { align-items: flex-end; margin-left: auto; }
+  .server-panel { margin-left: auto; }
   .buy li { grid-template-columns: 28px 30px minmax(11rem, 15rem) minmax(0, 1fr); }
   .buy li > div { display: contents; }
   .buy p { margin-top: 0; padding-top: 4px; }

@@ -77,6 +77,11 @@ export function prettyMap(file) {
     .join(' ');
 }
 
+/** A map as players know it: its file name, without a folder or the .bsp / .bsp.bz2 ending. "maps/jb_x.bsp" -> "jb_x". */
+export function mapFile(name) {
+  return String(name ?? '').split(/[\\/]/).pop().replace(/\.bsp(\.bz2)?$/i, '');
+}
+
 /** The page's own name for a map if it has one, else a tidied file name. */
 export function mapName(file, known = {}) {
   return known[file] ?? prettyMap(file);
@@ -105,4 +110,89 @@ export function lastSeen(stats, now = Date.now()) {
   const min = Math.floor((now - t) / 60000);
   const [n, unit] = min < 60 ? [min, 'minute'] : min < 48 * 60 ? [Math.floor(min / 60), 'hour'] : [Math.floor(min / 1440), 'day'];
   return `Last update ${n} ${unit}${n === 1 ? '' : 's'} ago.`;
+}
+
+/** 45 -> "under a minute", 600 -> "10 min", 7500 -> "2 h 5 min", 200000 -> "2 days 7 h". */
+export function duration(seconds) {
+  const s = Math.max(0, Math.floor(Number(seconds) || 0));
+  if (s < 60) return 'under a minute';
+  const m = Math.floor(s / 60) % 60;
+  const h = Math.floor(s / 3600) % 24;
+  const d = Math.floor(s / 86400);
+  if (d) return `${d} day${d === 1 ? '' : 's'}${h ? ` ${h} h` : ''}`;
+  if (h) return `${h} h${m ? ` ${m} min` : ''}`;
+  return `${m} min`;
+}
+
+const TEAMS = ['ct', 't', 'spec'];
+const num = (n) => (Number.isFinite(n) ? n : null);
+
+/** Who is on the server right now, from stats.players_online. null when the server does not send the list
+    (the panel then says so), [] when it sends an empty one. Guards first, then prisoners, then spectators; best score first. */
+export function onlinePlayers(stats) {
+  const rows = stats?.players_online;
+  if (!Array.isArray(rows)) return null;
+  return rows
+    .filter((r) => r && typeof r.name === 'string' && r.name.trim())
+    .slice(0, 64)
+    .map((r) => ({
+      name: r.name,
+      team: TEAMS.includes(r.team) ? r.team : 'spec',
+      score: num(r.score),
+      deaths: num(r.deaths),
+      time: num(r.time_s),
+      warden: r.warden === true,
+      alive: r.alive !== false,
+      profile: steamProfile(r.steamid64),
+    }))
+    .sort((a, b) => TEAMS.indexOf(a.team) - TEAMS.indexOf(b.team) || (b.score ?? -1) - (a.score ?? -1));
+}
+
+/** Whether the player count has anything to open: the list of who is on, or any of the extra server fields. */
+export function hasPanelData(stats) {
+  const s = stats?.server ?? {};
+  return Array.isArray(stats?.players_online) || ['map_started', 'round', 'next_map', 'bots', 'started', 'tickrate'].some((k) => s[k] !== undefined && s[k] !== null);
+}
+
+/** The "more about the server" rows: only the ones the server actually sent, each as [label, text]. */
+export function serverDetails(stats, known = {}, now = Date.now()) {
+  const s = stats?.server ?? {};
+  const rows = [];
+  const since = (iso) => {
+    const t = Date.parse(iso);
+    return Number.isFinite(t) && t <= now + 5 * 60000 ? duration((now - t) / 1000) : null;
+  };
+  if (s.online && typeof s.map === 'string') {
+    const on = since(s.map_started);
+    rows.push(['Map', `${mapFile(s.map)}${on ? `, on for ${on}` : ''}`]);
+  }
+  if (isCount(s.round) && s.round > 0) rows.push(['Round', `${s.round} on this map`]);
+  if (s.online && typeof s.next_map === 'string' && s.next_map) rows.push(['Next map', mapFile(s.next_map)]);
+  if (s.online && isCount(s.bots) && s.bots > 0) rows.push(['Bots', String(s.bots)]);
+  const up = s.online ? since(s.started) : null;
+  if (up) rows.push(['Server up for', up]);
+  if (isCount(s.tickrate) && s.tickrate > 0) rows.push(['Tick rate', `${s.tickrate}`]);
+  return rows;
+}
+
+/** Real kills from the game server (stats.feed, oldest first), only from the last 15 minutes before now. */
+export const FEED_MAX_AGE_MIN = 15;
+export function realKills(stats, now = Date.now()) {
+  const rows = stats?.feed;
+  if (!Array.isArray(rows)) return [];
+  const team = (t) => (t === 'ct' || t === 't' ? t : '');
+  return rows
+    .map((r) => ({ r, at: Date.parse(r?.at) }))
+    .filter(({ r, at }) => r && typeof r.victim === 'string' && r.victim && Number.isFinite(at) && at <= now + 5 * 60000 && now - at <= FEED_MAX_AGE_MIN * 60000)
+    .sort((a, b) => a.at - b.at)
+    .slice(-12)
+    .map(({ r, at }) => ({
+      killer: typeof r.killer === 'string' ? r.killer : '',
+      kt: team(r.killer_team),
+      weapon: typeof r.weapon === 'string' ? r.weapon : '',
+      victim: r.victim,
+      vt: team(r.victim_team),
+      hs: r.headshot === true,
+      at,
+    }));
 }

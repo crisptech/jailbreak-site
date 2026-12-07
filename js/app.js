@@ -1,5 +1,6 @@
-// Copy buttons, the live status and the scoreboard. Everything else on the page works without this file.
-import { ago, board, BOARDS, formatNumber, freshness, lastSeen, mapName, source, wins } from './stats.js';
+// Copy buttons, the kill feed, the live status, the player panel and the scoreboard. Everything else on the page works without this file.
+import { ago, board, BOARDS, duration, formatNumber, freshness, hasPanelData, lastSeen, mapFile, mapName, onlinePlayers, realKills, serverDetails, source, wins } from './stats.js';
+import { makeFeed, weaponIcon, WEAPONS } from './feed.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -53,6 +54,63 @@ if (shots.length) {
   backdrop.style.setProperty('--shots', shots.length);
 }
 
+// ---- the kill feed: a line every few seconds, each gone after a while, like the game's. Real kills from the server
+// (stats.feed) play first when there are any; otherwise plain role-on-role kills with a joke now and then.
+const SVG = 'http://www.w3.org/2000/svg';
+const feed = (() => {
+  const list = document.querySelector('.feed');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const real = [];
+  if (!list) return { real() {} };
+  const icon = (id, cls) => {
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('class', cls);
+    const use = document.createElementNS(SVG, 'use');
+    use.setAttribute('href', `#${id}`);
+    svg.append(use);
+    return svg;
+  };
+  const name = (text, team) => {
+    const b = document.createElement('b');
+    b.className = team;
+    b.textContent = text; // real names are typed by players: text only
+    return b;
+  };
+  const line = (k) => {
+    const li = document.createElement('li');
+    if (k.killer) li.append(name(k.killer, k.kt));
+    li.append(icon(`w-${WEAPONS.includes(k.weapon) ? k.weapon : weaponIcon(k.weapon)}`, 'gun'));
+    if (k.hs) li.append(icon('w-hs', 'hs'));
+    li.append(name(k.victim, k.vt));
+    return li;
+  };
+  if (still) {
+    // No movement: the three lines in the page stay, unless real kills came in (then the last three of those).
+    return { real(kills) { if (kills.length) list.replaceChildren(...kills.slice(-3).map(line)); } };
+  }
+  const next = makeFeed();
+  const LIFE = 9000;
+  let seen = true;
+  const fade = (li, after) => setTimeout(() => {
+    li.classList.add('out');
+    setTimeout(() => li.remove(), 500);
+  }, after);
+  [...list.children].forEach((li, i) => fade(li, 2500 + i * 2000));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(list);
+  const tick = () => {
+    if (seen && !document.hidden) {
+      const li = line(real.length ? real.shift() : next());
+      li.classList.add('in');
+      list.append(li);
+      while (list.children.length > 4) list.firstElementChild.remove();
+      fade(li, LIFE);
+    }
+    setTimeout(tick, real.length ? 1800 : 2600 + Math.random() * 4200);
+  };
+  setTimeout(tick, 3000);
+  return { real(kills) { real.push(...kills); } };
+})();
+
 // ---- live data
 const set = (field, text) => {
   for (const el of document.querySelectorAll(`[data-field="${field}"]`)) el.textContent = text;
@@ -70,8 +128,14 @@ async function live() {
   } catch {
     stats = undefined;
   }
-  // The sample file is a fixed file; give it the current time so a local preview always shows it.
-  if (src.sample && stats) stats.updated = new Date().toISOString();
+  // The sample file is a fixed file; move its times to now so a local preview always shows it (kills, uptime included).
+  if (src.sample && stats) {
+    const shift = Date.now() - Date.parse(stats.updated);
+    const move = (iso) => new Date(Date.parse(iso) + shift).toISOString();
+    stats.updated = new Date().toISOString();
+    for (const k of Array.isArray(stats.feed) ? stats.feed : []) if (k?.at) k.at = move(k.at);
+    for (const f of ['map_started', 'started']) if (stats.server?.[f]) stats.server[f] = move(stats.server[f]);
+  }
   const fresh = freshness(stats);
   if (!fresh.ok) {
     // The page already says "Status unavailable"; add when the last numbers came in, if there were any.
@@ -92,13 +156,101 @@ async function live() {
   set('state', server.online ? 'Online' : 'Offline');
   set('players', server.online ? String(server.players) : '0');
   set('max', String(server.max_players));
-  set('map', server.online ? mapName(server.map, known) : 'none');
-  set('mapfile', server.online ? server.map : 'offline');
+  // Players know a map by its file name (ba_iplay_jail), so the HUD shows that, without the .bsp ending.
+  set('map', server.online ? mapFile(server.map) : 'none');
+  set('mapfile', server.online ? mapFile(server.map) : 'offline');
   for (const k of ['players_seen', 'rounds', 'hours_played']) set(k, Number.isFinite(totals[k]) ? formatNumber(totals[k]) : '-');
   set('updated', ago(fresh.ageMin));
 
   scoreboard(stats);
   mapBars(stats, known);
+  serverPanel(stats, known);
+  feed.real(realKills(stats));
+}
+
+// The player count opens a panel: who is on, and what the server says about itself. It sits under the count, not over the page.
+function serverPanel(stats, known) {
+  const button = document.querySelector('.hud-count');
+  const panel = document.getElementById('server-panel');
+  if (!button || !panel) return;
+  const { server } = stats;
+  // Until the server sends who is on or more about itself, the count is just a number: no button that opens to nothing.
+  if (!hasPanelData(stats)) {
+    const plain = document.createElement('p');
+    plain.className = 'hud-count';
+    plain.append(button.querySelector('.hud-nums'));
+    button.replaceWith(plain);
+    return;
+  }
+  const players = server.online ? onlinePlayers(stats) : [];
+  const table = panel.querySelector('.sp-players');
+  const note = panel.querySelector('.sp-note');
+  table.querySelector('tbody').replaceChildren(
+    ...(players ?? []).map((p) => {
+      const tr = document.createElement('tr');
+      tr.className = p.team;
+      const who = document.createElement('td');
+      who.className = 'who';
+      if (p.profile) {
+        const a = document.createElement('a');
+        a.href = p.profile;
+        a.rel = 'noopener';
+        a.textContent = p.name;
+        who.append(a);
+      } else {
+        who.textContent = p.name;
+      }
+      const tag = (text, cls = '') => {
+        const span = document.createElement('span');
+        span.className = `sp-tag ${cls}`;
+        span.textContent = text;
+        who.append(' ', span);
+      };
+      if (p.warden) tag('Warden');
+      if (!p.alive) tag('Dead', 'dead');
+      const cell = (text) => {
+        const td = document.createElement('td');
+        td.className = 'num';
+        td.textContent = String(text);
+        return td;
+      };
+      tr.append(who, cell(p.score ?? '-'), cell(p.deaths ?? '-'), cell(p.time === null ? '-' : duration(p.time)));
+      return tr;
+    }),
+  );
+  table.hidden = !players?.length;
+  note.textContent = !server.online
+    ? 'The server is offline.'
+    : players === null && server.players > 0
+      ? `${server.players} on, but the server does not send their names yet.`
+      : players?.length
+        ? ''
+        : 'Nobody is on right now.';
+  note.hidden = !note.textContent;
+  const details = panel.querySelector('.sp-details');
+  details.replaceChildren(
+    ...serverDetails(stats, known).flatMap(([label, text]) => {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = text;
+      return [dt, dd];
+    }),
+  );
+  details.hidden = !details.children.length;
+  button.setAttribute('aria-label', `${server.online ? server.players : 0} of ${server.max_players} players. Who's on`);
+  const open = (yes) => {
+    panel.hidden = !yes;
+    button.setAttribute('aria-expanded', String(yes));
+  };
+  button.addEventListener('click', () => open(panel.hidden));
+  for (const el of [button, panel]) {
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || panel.hidden) return;
+      open(false);
+      button.focus();
+    });
+  }
 }
 
 function scoreboard(stats) {
