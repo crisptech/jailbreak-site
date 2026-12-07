@@ -130,3 +130,10 @@ test('credit() escapes names and changes nothing on a second run', async () => {
   assert.match(once, /Background pictures from GameBanana: <a href="https:\/\/gamebanana\.com\/mods\/2">X<\/a> by D\./);
   assert.equal(credit(once, credits, ['bg-1']), once);
 });
+
+test('wide screens: the kill feed shares the top row with the logo, the player count sits under it', () => {
+  const wide = read('style.css').split('@media (min-width: 700px)')[1];
+  assert.match(wide, /grid-template-areas: 'logo feed' 'menu hud';/);
+  assert.match(wide, /\.menu-side \{ display: contents; \}/, 'the logo and menu are grid items of their own, so the feed lines up with the logo');
+  assert.match(wide, /\.feed \{ grid-area: feed; align-self: start; \}/);
+});

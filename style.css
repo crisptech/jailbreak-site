@@ -287,10 +287,13 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
   .bar nav { display: none; }
 }
 @media (min-width: 700px) {
-  .screen-in { min-height: calc(100svh - 48px); grid-template-columns: minmax(0, 1fr) clamp(16rem, 34vw, 24rem); grid-template-rows: auto auto 1fr; grid-template-areas: 'menu hud' 'menu feed' 'menu .'; padding: 28px 0 32px; }
-  .menu-side { grid-area: menu; align-self: center; }
-  .feed { grid-area: feed; }
-  .hud { grid-area: hud; align-self: start; text-align: right; }
+  /* the logo and the kill feed share the top row, so the feed's top is level with the logo's; the player count starts level with the menu */
+  .screen-in { min-height: calc(100svh - 48px); grid-template-columns: minmax(0, 1fr) clamp(16rem, 34vw, 24rem); grid-template-areas: 'logo feed' 'menu hud'; align-content: center; row-gap: 0; padding: 28px 0 32px; }
+  .menu-side { display: contents; }
+  .logo { grid-area: logo; }
+  .menu { grid-area: menu; align-self: start; }
+  .feed { grid-area: feed; align-self: start; }
+  .hud { grid-area: hud; align-self: start; margin-top: 18px; text-align: right; }
   .hud-state, .hud-nums { justify-content: flex-end; }
   .hud-count { align-items: flex-end; margin-left: auto; }
   .server-panel { margin-left: auto; }

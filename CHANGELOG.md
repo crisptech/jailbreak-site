@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-06)
+
+- Changed: on tablets and computers, the kill feed is back at the top right, level with the Crisp Jailbreak logo, and the server status, player count and map sit under it, level with Join the Discord (since 0.3.0 the status sat above the kill feed).
+
 ## 0.3.0 (2026-12-06)
 
 - New: the kill feed moves. A kill comes in every few seconds and fades out like in the game, and now and then one is a joke ("AFK in armory", "the soccer ball" killing the Warden). It stops when you scroll away or switch tabs, and stays still if your system asks for less motion.
