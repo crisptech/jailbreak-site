@@ -125,18 +125,6 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .copy { padding: 6px 14px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0.4); color: var(--text); font: 700 0.85rem/1 var(--head); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
 .copy:hover, .copy:focus-visible { background: var(--select); color: #fff; }
 
-/* the backup address: one line until opened, so it does not push the menu and the player count off the first screen */
-.backup { margin: 6px 0 0 19px; }
-.backup[open] { margin-left: 7px; padding: 0 11px 12px; border: 1px solid var(--edge-soft); background: rgba(0, 0, 0, 0.3); }
-.backup summary { display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 32px; list-style: none; cursor: pointer; color: var(--text); font-size: 0.86rem; }
-.backup summary::-webkit-details-marker { display: none; }
-.backup summary::before { content: ''; border: 5px solid transparent; border-left: 7px solid var(--amber); border-right-width: 0; transition: transform 0.15s; }
-.backup[open] summary::before { transform: rotate(90deg); }
-.backup summary:hover { color: #fff; }
-.backup .menu-note { margin-left: 0; }
-.backup .addr { margin-left: 0; }
-.backup-link { display: inline-flex; align-items: center; min-height: 40px; margin-top: 4px; padding: 6px 14px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0.35); color: var(--text); font: 700 0.95rem/1 var(--head); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; }
-.backup-link:hover, .backup-link:focus-visible { background: var(--select); color: #fff; }
 
 /* the HUD: players online, in the game's amber numerals */
 .hud { align-self: end; }

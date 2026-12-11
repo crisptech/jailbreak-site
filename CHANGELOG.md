@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 (2026-12-11)
+
+- Changed: the server has moved to its own machine. The new address is 40.160.250.242:27015, and Play now, the address and the console line all use it. The old address no longer works.
+- Removed: the backup address. There is only one address now.
+- Changed: custom maps download faster. The biggest, 41 MB, took 5 seconds in our test (it was 18).
+- Changed: the footer says "Made and run by Crisp Tech" (the server no longer runs through playit.gg).
+
 ## 0.3.1 (2026-12-06)
 
 - Changed: on tablets and computers, the kill feed is back at the top right, level with the Crisp Jailbreak logo, and the server status, player count and map sit under it, level with Join the Discord (since 0.3.0 the status sat above the kill feed).

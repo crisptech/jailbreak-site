@@ -34,17 +34,17 @@ test('the page order: Discord, joining, live, features, maps, rules, community',
 test('joining: one Discord invite, a real game address in every place', () => {
   const invites = new Set(html.match(/https:\/\/discord\.gg\/[A-Za-z0-9]+/g));
   assert.deepEqual([...invites], ['https://discord.gg/VcGqJb6eEx']);
-  const addr = 'mcgraw-vitality.tun.ply.gg:24024';
+  const addr = '40.160.250.242:27015';
   const join = (a) => `href="steam://run/240//+connect%20${a}"`;
-  assert.doesNotMatch(html, /steam:\/\/connect/, 'Steam fails a connect link to a playit address (JoinError_AppNotFound)');
+  assert.doesNotMatch(html, /steam:\/\/connect/, 'keep run links until a connect link is tried from a real client');
   assert.ok(html.includes(join(addr)), 'Play now');
   assert.match(text, /Open Counter-Strike: Source first, then click Play now\./, 'says to open the game first');
   assert.ok(html.includes(`<code id="addr-main">${addr}</code>`));
   assert.ok(html.includes(`connect ${addr}`));
+  assert.equal(html.match(/40\.160\.250\.242:27015/g).length, 3, 'one address, three copies: link, code, console');
   assert.doesNotMatch(html, /203\.0\.113\.|\[(MAIN|BACKUP) ADDRESS\]/, 'no placeholder addresses');
-  const backup = '147.185.221.218:24024';
-  assert.ok(html.includes(join(backup)) && html.includes(`<code id="addr-backup">${backup}</code>`) && html.includes(`connect ${backup}`));
-  assert.ok(html.indexOf(join(addr)) < html.indexOf(join(backup)), 'main before backup');
+  assert.doesNotMatch(html, /ply\.gg|147\.185\.221\.218|addr-backup/, 'the old playit addresses are gone');
+  assert.doesNotMatch(html, /(192\.168|10\.\d+\.\d+|172\.(1[6-9]|2\d|3[01]))\.\d+/, 'no home LAN address');
   assert.doesNotMatch(html, /mcgraw-unrigged|:42600/, 'the map-download tunnel never appears on the page');
 });
 
@@ -67,16 +67,17 @@ test('works without JavaScript: the live parts say "Status unavailable" until da
 test('nothing loads from another site, and no personal or old names', () => {
   const loads = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   const offsite = loads.filter((u) => /^(https?:)?\/\//.test(u));
-  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$|gamebanana\.com\/mods\/\d+$|playit\.gg$)/;
+  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$|gamebanana\.com\/mods\/\d+$)/;
   assert.deepEqual(offsite.filter((u) => !allowed.test(u)), []);
   assert.doesNotMatch(read('style.css'), /url\((?!'assets\/|"data:|data:)/, 'CSS loads only our own files');
   assert.doesNotMatch(html + read('style.css') + read('js/app.js'), /Pure Tech|puretech/i);
   assert.doesNotMatch(text, /—/, 'no em-dash in the copy');
 });
 
-test('the footer says who made and runs it, once, with both Crisp Tech links and playit.gg', () => {
+test('the footer says who made and runs it, once, with both Crisp Tech links', () => {
   const foot = html.match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0] ?? '';
-  assert.match(foot, /Made and run by Crisp Tech, with <a href="https:\/\/playit\.gg">playit\.gg<\/a>/);
+  assert.match(foot, /Made and run by Crisp Tech<\/span>/);
+  assert.doesNotMatch(foot, /playit/);
   assert.equal((foot.match(/Crisp Tech/g) ?? []).length, 1, 'said once');
   for (const u of ['https://github.com/crisptech', 'https://crisptech.dev']) assert.ok(foot.includes(`href="${u}"`), u);
 });

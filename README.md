@@ -14,10 +14,9 @@ The website for Crisp Jailbreak, a Counter-Strike: Source jailbreak server run b
 
 ## Common changes
 
-- **Game address**: search `index.html` for the address and change every copy (the link, the box, the console line). It is the server's public UDP address.
-- **Join links**: `steam://run/240//+connect%20<address>` (240 is Counter-Strike: Source). Never `steam://connect/`: Steam looks that address up in its own server list, finds nothing at a playit tunnel and fails with JoinError_AppNotFound. A run link joins only when the game is already open (a closed game opens to the main menu), which the note under Play now says; a test keeps connect links out.
-- **Backup address**: the same playit tunnel by its IP (`147.185.221.218:24024`), in the `BACKUP` block under Play now (a closed "Main address not working?" section players open). If playit changes the tunnel's IP, change every copy.
-- The map-download tunnel is never shown on the page (a test checks).
+- **Join links**: `steam://run/240//+connect%20<address>` (240 is Counter-Strike: Source). A run link joins only when the game is already open (a closed game opens to the main menu), which the note under Play now says. Steam's own connect links failed at the old playit address (JoinError_AppNotFound, it was not on Steam's server list). The VPS address is on that list, so they may work now; a test keeps them out until one is tried from a real client.
+- **Game address**: `40.160.250.242:27015` (a VPS since 2026-12-11; before that a playit.gg tunnel to a home PC). It appears three times under Play now (link, address, console line): change every copy, a test counts them. There is no backup address.
+- The old playit addresses and any home LAN address never appear on the page (a test checks).
 - **Rules**: everything between `RULES START` and `RULES END` in `index.html`.
 - **Screenshots**: save them as `shots/maps/<map file name>.webp` (1280x720) and `shots/bg-1.webp` to `bg-3.webp` (1920x1080), then run `npm run shots`. The current pictures are the map authors' screenshots from GameBanana; `shots/credits.json` holds each one's authors and map page, and `npm run shots` writes the credit under each card and the background credits in the footer. A picture without an entry there gets no credit line, so add one.
 - **Maps**: one `<li data-map=... data-name=...>` per map in the Maps section.

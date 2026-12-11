@@ -69,21 +69,15 @@
           <p class="menu-note small">In game, type <kbd>!report</kbd>.</p>
         </li>
         <li class="menu-item">
-          <!-- ADDRESS: the game server's public UDP address (playit.gg tunnel). Change every copy on this page together.
-               Join links are steam://run/240//+connect%20<address>, never a Steam "connect" link: Steam looks that up in its
-               own server list first, has nothing at the playit address and fails with JoinError_AppNotFound (measured 2026-12-06). -->
-          <a class="menu-row aim" href="steam://run/240//+connect%20mcgraw-vitality.tun.ply.gg:24024"><svg aria-hidden="true"><use href="#i-play"/></svg>Play now</a>
+          <!-- ADDRESS: the game server's public address (VPS since 2026-12-11). Change every copy on this page together.
+               Join links are steam://run/240//+connect%20<address>: that joins whenever the game is open (tested 2026-12-06).
+               A Steam "connect" link failed at the old playit address (JoinError_AppNotFound); the VPS is on Steam's server list,
+               so it may work now, but keep run links until it is tried from a real client. -->
+          <a class="menu-row aim" href="steam://run/240//+connect%2040.160.250.242:27015"><svg aria-hidden="true"><use href="#i-play"/></svg>Play now</a>
           <p class="menu-note">Open Counter-Strike: Source first, then click Play now. If the game was closed, it opens to the main menu: click Play now again to join.</p>
-          <p class="menu-note small">Custom maps download automatically from our own server: the biggest, 41 MB, took 18 seconds in our test.</p>
-          <div class="addr"><code id="addr-main">mcgraw-vitality.tun.ply.gg:24024</code><button class="copy" type="button" data-copy="addr-main" hidden>Copy</button></div>
-          <p class="menu-note small">Or open the console (<kbd>~</kbd>) and type <code>connect mcgraw-vitality.tun.ply.gg:24024</code></p>
-          <!-- BACKUP: the same tunnel by its IP, for when a player's PC cannot look up the name. Tested 2026-12-06. -->
-          <details class="backup">
-            <summary>Main address not working? Use the backup.</summary>
-            <a class="backup-link aim" href="steam://run/240//+connect%20147.185.221.218:24024">Join the backup</a>
-            <div class="addr"><code id="addr-backup">147.185.221.218:24024</code><button class="copy" type="button" data-copy="addr-backup" hidden>Copy</button></div>
-            <p class="menu-note small">Or in the console: <code>connect 147.185.221.218:24024</code></p>
-          </details>
+          <p class="menu-note small">Custom maps download automatically from our own server: the biggest, 41 MB, took 5 seconds in our test.</p>
+          <div class="addr"><code id="addr-main">40.160.250.242:27015</code><button class="copy" type="button" data-copy="addr-main" hidden>Copy</button></div>
+          <p class="menu-note small">Or open the console (<kbd>~</kbd>) and type <code>connect 40.160.250.242:27015</code></p>
         </li>
         <li class="menu-item quiet"><a class="menu-row" href="#status">Scoreboard</a></li>
         <li class="menu-item quiet"><a class="menu-row" href="#maps">Maps</a></li>
@@ -150,7 +144,7 @@
     <li><span class="key">4</span><svg aria-hidden="true"><use href="#f-report"/></svg><div><h3><kbd>!report</kbd> with evidence</h3><p>Reports carry who hit whom, when, and whether they were a rebel, and go straight to staff on Discord.</p></div></li>
     <li><span class="key">5</span><svg aria-hidden="true"><use href="#f-ban"/></svg><div><h3>CT bans</h3><p>Guards who break the rules lose the right to play guard.</p></div></li>
     <li><span class="key">6</span><svg aria-hidden="true"><use href="#f-vote"/></svg><div><h3>Map vote</h3><p>At the end of a map, vote from up to 10 maps with a live count on screen.</p></div></li>
-    <li><span class="key">7</span><svg aria-hidden="true"><use href="#f-fast"/></svg><div><h3>Fast downloads</h3><p>Maps come from our own download server, not the game's slow built-in transfer. The biggest, 41 MB, took 18 seconds in our test.</p></div></li>
+    <li><span class="key">7</span><svg aria-hidden="true"><use href="#f-fast"/></svg><div><h3>Fast downloads</h3><p>Maps come from our own download server, not the game's slow built-in transfer. The biggest, 41 MB, took 5 seconds in our test.</p></div></li>
     <li><span class="key">8</span><svg aria-hidden="true"><use href="#f-duel"/></svg><div><h3>Last requests</h3><p>The last prisoner standing picks a duel against a guard (SM_Hosties).</p></div></li>
   </ol>
 </section>
@@ -240,7 +234,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p class="made"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="assets/mark.svg#m"/></svg><span>Made and run by Crisp Tech, with <a href="https://playit.gg">playit.gg</a></span><span class="made-links"><a href="https://github.com/crisptech">github.com/crisptech</a><a href="https://crisptech.dev">crisptech.dev</a></span></p>
+    <p class="made"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="assets/mark.svg#m"/></svg><span>Made and run by Crisp Tech</span><span class="made-links"><a href="https://github.com/crisptech">github.com/crisptech</a><a href="https://crisptech.dev">crisptech.dev</a></span></p>
     <p class="small credits-bg">Background pictures from GameBanana: <a href="https://gamebanana.com/mods/129809">Carceris</a> by Daan Kemps; <a href="https://gamebanana.com/mods/129854">Italia</a> by StyleZ.; <a href="https://gamebanana.com/mods/129891">Minecraft Z</a> by StyleZDB, Zilly.</p>
     <p class="small">Not made by or affiliated with Valve. Counter-Strike and Source are trademarks of Valve Corporation. Fonts: <a href="assets/fonts/archivo-OFL.txt">Archivo, SIL Open Font License</a>.</p>
   </div>
