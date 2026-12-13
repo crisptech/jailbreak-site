@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-13)
+
+- New: the Join the server window says how long the one-time download of knives, skins, gun tints and trails takes the first time you join (about 52 MB, about 90 seconds in our test).
+
 ## 0.4.0 (2026-12-13)
 
 - New: a Shop section under the scoreboard lists every item the server sells (133 in 11 categories today), from name tags to grenades, with the price in Smokes and about how long it takes to earn (at about 100 Smokes an hour). Categories start folded so the list does not push the page down. Prices come from the server's own shop config, so they stay current.

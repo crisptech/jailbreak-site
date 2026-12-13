@@ -59,6 +59,7 @@ test('rules: six sections in one swappable block', () => {
 });
 
 test('works without JavaScript: the live parts say "Status unavailable" until data arrives', () => {
+  assert.match(html, /about 52 MB\) download once: about 90 seconds/, 'first join: measured one-time content download (90.1 s, 381 files)');
   assert.match(html, /<div class="tryon" hidden>/, 'Try it on needs JavaScript, so it starts hidden');
   assert.doesNotMatch(html, /class="tryon-chat"[^>]*aria-live/, 'the preview box is not read out on every key typed');
   assert.match(html, /<p class="sr-only" id="try-said" aria-live="polite"><\/p>/, 'one short announcement instead');
