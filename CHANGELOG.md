@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-13)
+
+- New: a Shop section under the scoreboard lists every item the server sells (133 in 11 categories today), from name tags to grenades, with the price in Smokes and about how long it takes to earn (at about 100 Smokes an hour). Categories start folded so the list does not push the page down. Prices come from the server's own shop config, so they stay current.
+- New: Try it on. Type your name and level, pick a team, a name tag and a name colour, and see three chat messages coloured the way the server does it, moving, flowing and strobe colours and animated tags included. Very dark letters get a light outline so you can see them.
+- New: the shop list is also written into the page itself, so it shows in the game's own browser and with JavaScript off.
+- Changed: the first screen is tidier. Play now and the console command sit together in one Join the server window, with Play now as the main button. Join the Discord is its own row under it, and a Shop link joins Scoreboard, Maps and Rules.
+- Changed: Copy now copies the whole console command (connect 40.160.250.242:27015), ready to paste.
+
 ## 0.3.2 (2026-12-11)
 
 - Changed: the server has moved to its own machine. The new address is 40.160.250.242:27015, and Play now, the address and the console line all use it. The old address no longer works.

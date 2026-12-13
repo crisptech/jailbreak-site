@@ -101,29 +101,36 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .logo-top { font-weight: 600; font-stretch: 85%; font-size: 1.1rem; letter-spacing: 0.42em; color: var(--dim); }
 .logo-main { font-weight: 800; font-stretch: 66%; font-size: clamp(3rem, 13vw, 6.6rem); letter-spacing: 0.01em; color: #f2efe6; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 0, 0, 0.6); }
 .logo-sub { margin-top: 10px; font: 400 0.92rem/1.3 var(--body); text-transform: none; letter-spacing: 0; color: var(--text); }
-.menu { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; max-width: 34rem; }
-.menu-row {
-  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px;
-  border-left: 3px solid transparent; background: rgba(0, 0, 0, 0.35);
-  font: 700 1.45rem/1.1 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em;
-  color: rgba(242, 239, 230, 0.92); text-decoration: none;
-}
-.menu-row svg { width: 22px; height: 22px; flex: none; }
-.menu-row:hover, .menu-row:focus-visible { color: #fff; border-left-color: var(--amber); background: rgba(149, 136, 49, 0.55); outline-offset: 0; }
-.menu-row.go { background: var(--amber); color: #1a1300; border-left-color: #fff0c2; box-shadow: 0 0 24px rgba(255, 176, 0, 0.25); }
-.menu-row.go:hover, .menu-row.go:focus-visible { background: #ffc43d; color: #1a1300; }
-.menu-row.aim { cursor: var(--aim); border-left-color: var(--amber); }
-.menu-item.quiet .menu-row { min-height: 40px; padding: 6px 16px; font-size: 1.05rem; background: none; color: var(--dim); }
-.menu-item.quiet .menu-row:hover, .menu-item.quiet .menu-row:focus-visible { color: #fff; background: rgba(149, 136, 49, 0.4); }
-.menu-item.quiet:first-of-type, .menu-item:nth-child(3) { margin-top: 10px; }
-.menu-note { margin: 8px 0 0 19px; color: #e2e6dd; font-size: 0.95rem; }
-.menu-note.small { color: var(--text); font-size: 0.86rem; margin-top: 4px; }
-/* a command moves to the next line whole; only one too long for any line breaks inside */
-.menu-note code { display: inline-block; max-width: 100%; color: var(--text); overflow-wrap: anywhere; }
-.addr { display: flex; gap: 6px; margin: 10px 0 0 19px; }
-.addr code { flex: 1; min-width: 0; padding: 7px 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--edge-soft); color: var(--amber-text); overflow-wrap: anywhere; }
+/* the menu column: the join window, the Discord row, then plain links like the game's menu text */
+.menu { display: grid; gap: 10px; max-width: 34rem; margin-top: 18px; }
+.join { background: rgba(40, 46, 34, 0.62); }
+.join .title { color: var(--title); }
+.join-body { display: grid; gap: 10px; padding: 14px 14px 12px; }
+.addr { display: flex; gap: 6px; }
+.addr code { flex: 1; min-width: 0; padding: 8px 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--edge-soft); color: var(--amber-text); font-size: 1.05rem; letter-spacing: 0.02em; overflow-wrap: anywhere; }
 .copy { padding: 6px 14px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0.4); color: var(--text); font: 700 0.85rem/1 var(--head); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
 .copy:hover, .copy:focus-visible { background: var(--select); color: #fff; }
+.play {
+  display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 10px 16px;
+  background: var(--amber); color: #1a1300; border: 1px solid #ffd77a; box-shadow: 0 0 24px rgba(255, 176, 0, 0.22), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  font: 800 1.6rem/1 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none;
+}
+.play svg { width: 22px; height: 22px; flex: none; }
+.play:hover, .play:focus-visible { background: #ffc43d; color: #1a1300; }
+.join-note { color: #e2e6dd; font-size: 0.92rem; }
+.join-note.small { color: var(--text); font-size: 0.86rem; }
+/* a command moves to the next line whole; only one too long for any line breaks inside */
+.join-note code { display: inline-block; max-width: 100%; color: var(--amber-text); overflow-wrap: anywhere; }
+.join-foot { padding: 8px 14px; border-top: 1px solid var(--edge-soft); background: rgba(0, 0, 0, 0.22); color: var(--text); font-size: 0.82rem; }
+.discord { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: rgba(0, 0, 0, 0.42); border: 1px solid var(--edge-soft); border-left: 3px solid #8b93f8; color: var(--text); text-decoration: none; }
+.discord > svg { width: 26px; height: 26px; flex: none; color: #b4b9ff; }
+.discord b { display: block; font: 700 1.25rem/1.1 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; }
+.discord b + span { display: block; margin-top: 3px; font-size: 0.86rem; color: var(--text); }
+.discord:hover, .discord:focus-visible { background: rgba(149, 136, 49, 0.45); border-color: var(--title); border-left-color: #b4b9ff; }
+.links { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.links a { display: block; padding: 8px 10px; font: 700 1.05rem/1 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); text-decoration: none; }
+.links li:first-child a { padding-left: 0; }
+.links a:hover, .links a:focus-visible { color: #fff; }
 
 
 /* the HUD: players online, in the game's amber numerals */
@@ -224,6 +231,61 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .score a { color: inherit; text-decoration: none; }
 .score a:hover { text-decoration: underline; }
 
+/* ---- the shop: one collapsed section per category, a compact table inside. Plain tables and details/summary,
+   so the baked list reads in the game's own browser without JavaScript. */
+.shop-earn { padding: 14px 16px; border-bottom: 1px solid var(--edge-soft); }
+.shop-earn b { color: #fff; }
+.shop-earn .small { margin-top: 6px; color: var(--dim); font-size: 0.86rem; }
+.shop-earn .sample-tag { margin-left: 6px; }
+.tryon { padding: 14px 16px; border-bottom: 1px solid var(--edge-soft); }
+.tryon[hidden] { display: none; }
+.tryon-head { font: 700 1.1rem/1.2 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; color: var(--title); }
+.tryon-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 8px 12px; margin-top: 10px; }
+.tryon-controls label { display: grid; gap: 3px; min-width: 0; color: var(--dim); font-size: 0.82rem; }
+.tryon-controls input:not([type="checkbox"]), .tryon-controls select { width: 100%; min-width: 0; }
+.tryon-controls input, .tryon-controls select { min-height: 36px; padding: 6px 8px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0.55); color: var(--text); font: 16px var(--body); } /* 16 px: iPhone Safari zooms into any smaller field on focus */
+.tryon-controls select option { background: #1b1f17; }
+.tryon-controls .check { display: flex; align-items: center; gap: 8px; align-self: end; min-height: 36px; color: var(--text); font-size: 0.92rem; }
+.tryon-controls .check input { width: 18px; height: 18px; min-height: 0; accent-color: var(--amber); }
+/* the chat box: the game's own chat, bold Verdana on a dark see-through panel, with the map behind it */
+.tryon-chat { margin-top: 12px; padding: 10px 12px; min-height: 5.4em; background: rgba(0, 0, 0, 0.62); border: 1px solid rgba(255, 255, 255, 0.1); font: 700 0.95rem/1.55 Verdana, Tahoma, sans-serif; text-shadow: 1px 1px 0 #000; overflow-wrap: anywhere; }
+.tryon-note { margin-top: 6px; color: var(--dim); font-size: 0.82rem; }
+.shop-off, .shop-asof { padding: 10px 16px 0; color: var(--dim); font-size: 0.86rem; }
+.shop-list { padding: 4px 0 8px; }
+.shop-cat { border-bottom: 1px solid var(--edge-soft); }
+.shop-cat:last-child { border-bottom: 0; }
+.shop-cat summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 16px; cursor: pointer; list-style: none; }
+.shop-cat summary::-webkit-details-marker { display: none; }
+.shop-cat summary::before { content: ''; align-self: center; border: 5px solid transparent; border-left: 7px solid var(--amber); border-right-width: 0; transition: transform 0.15s; }
+.shop-cat[open] summary::before { transform: rotate(90deg); }
+.shop-cat summary:hover { background: rgba(149, 136, 49, 0.3); }
+.shop-cat-name { font: 700 1.1rem/1.2 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; }
+.shop-cat-meta { color: var(--dim); font-size: 0.85rem; }
+.shop-cat table { width: calc(100% - 20px); margin: 0 10px 10px; border-collapse: collapse; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--edge-soft); font-size: 0.9rem; }
+.shop-cat th { padding: 7px 10px 5px; text-align: left; font: 700 0.8rem/1 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); border-bottom: 1px solid var(--edge-soft); }
+.shop-cat td { padding: 6px 10px; vertical-align: top; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.shop-cat tbody tr:nth-child(odd) { background: rgba(255, 255, 255, 0.03); }
+.shop-cat .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.shop-cat td.price { color: var(--amber-text); font-weight: 700; }
+.shop-cat td.time { color: var(--text); }
+.shop-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.shop-name b { color: #fff; }
+.shop-tag { padding: 1px 6px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); font: 700 0.85rem/1.4 var(--body); color: #fff; white-space: nowrap; }
+.shop-sw { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.35); }
+.shop-sw i { width: 14px; height: 14px; }
+.shop-chip { padding: 0 5px; border: 1px solid var(--edge); color: var(--dim); font: 700 0.68rem/1.5 var(--head); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.shop-chip.fx { border-color: var(--ct); color: var(--ct); }
+.shop-chip.lim { border-color: var(--amber); color: var(--amber-text); }
+.shop-desc { margin-top: 2px; color: var(--dim); font-size: 0.82rem; overflow-wrap: break-word; }
+.time-sm { display: none; }
+@media (max-width: 520px) {
+  .shop-cat summary { padding: 10px 12px; }
+  .shop-cat table { width: calc(100% - 12px); margin: 0 6px 8px; }
+  .shop-cat th, .shop-cat td { padding-left: 8px; padding-right: 8px; }
+  .shop-cat .time { display: none; }
+  .time-sm { display: block; margin-top: 2px; color: var(--text); font-weight: 400; font-size: 0.78rem; }
+}
+
 /* ---- 4: features, set out like the buy menu: one window, one row per item, a number key on each */
 .buy { list-style: none; margin: 0; padding: 4px 0; background: var(--panel); border: 1px solid var(--edge); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
 .buy li { display: grid; grid-template-columns: 28px 30px minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 12px 16px; }
@@ -273,6 +335,8 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 /* ---- wider screens */
 @media (max-width: 699px) {
   .bar nav { display: none; }
+  /* the top bar's links are hidden here, so these are the section links: thumb-sized rows */
+  .links a { padding-top: 14px; padding-bottom: 14px; }
 }
 @media (min-width: 700px) {
   /* the logo and the kill feed share the top row, so the feed's top is level with the logo's; the player count starts level with the menu */
@@ -282,6 +346,7 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
   .menu { grid-area: menu; align-self: start; }
   .feed { grid-area: feed; align-self: start; }
   .hud { grid-area: hud; align-self: start; margin-top: 18px; text-align: right; }
+  .logo-main { font-size: clamp(3rem, 9vw, 6.6rem); }
   .hud-state, .hud-nums { justify-content: flex-end; }
   .hud-count { align-items: flex-end; margin-left: auto; }
   .server-panel { margin-left: auto; }

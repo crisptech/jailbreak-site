@@ -618,5 +618,1864 @@
       "weapon": "m4a1",
       "headshot": false
     }
-  ]
+  ],
+  "shop": {
+    "currency": "Smokes",
+    "rate_per_hour": 100.0,
+    "earn": {
+      "per_minute": 1,
+      "daily": 20,
+      "survive": 3,
+      "warden": 5,
+      "team_win": 2,
+      "lr": 10,
+      "round_min_players": 2
+    },
+    "categories": [
+      {
+        "key": "tag",
+        "name": "Name tags",
+        "items": [
+          {
+            "id": "tag_sample_html",
+            "name": "<b>Sample tag test</b>",
+            "tier": "Fresh Fish",
+            "price": 0,
+            "hours": 0,
+            "limited": 0,
+            "description": "",
+            "text": "<i>[X]</i>",
+            "colors": [
+              "NOTHEX",
+              "00FF00"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "tag_got_flashed",
+            "name": "Got Flashed",
+            "tier": "Fresh Fish",
+            "price": 60,
+            "hours": 0.6,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Got Flashed]",
+            "moving": false
+          },
+          {
+            "id": "tag_bombsite_tourist",
+            "name": "Bombsite Tourist",
+            "tier": "Fresh Fish",
+            "price": 75,
+            "hours": 0.8,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Bombsite Tourist]",
+            "moving": false
+          },
+          {
+            "id": "tag_mic_spammer",
+            "name": "Mic Spammer",
+            "tier": "Fresh Fish",
+            "price": 90,
+            "hours": 0.9,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Mic Spammer]",
+            "moving": false
+          },
+          {
+            "id": "tag_knife_only_andy",
+            "name": "Knife Only Andy",
+            "tier": "Fresh Fish",
+            "price": 100,
+            "hours": 1.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Knife Only Andy]",
+            "moving": false
+          },
+          {
+            "id": "tag_dust2_sand",
+            "name": "Dust2 Sand In Teeth",
+            "tier": "Fresh Fish",
+            "price": 125,
+            "hours": 1.2,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Dust2 Sand In Teeth]",
+            "moving": false
+          },
+          {
+            "id": "tag_cs_office_survivor",
+            "name": "cs_office Survivor",
+            "tier": "Fresh Fish",
+            "price": 150,
+            "hours": 1.5,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[cs_office Survivor]",
+            "moving": false
+          },
+          {
+            "id": "tag_toilet_camper",
+            "name": "Toilet Camper",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Toilet Camper]",
+            "moving": false
+          },
+          {
+            "id": "tag_vent_rat",
+            "name": "Vent Rat",
+            "tier": "Inmate",
+            "price": 300,
+            "hours": 3.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Vent Rat]",
+            "moving": false
+          },
+          {
+            "id": "tag_hostage_bait",
+            "name": "Hostage Bait",
+            "tier": "Inmate",
+            "price": 350,
+            "hours": 3.5,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Hostage Bait]",
+            "moving": false
+          },
+          {
+            "id": "tag_smells_like_sewer",
+            "name": "Smells Like Sewer",
+            "tier": "Inmate",
+            "price": 425,
+            "hours": 4.2,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Smells Like Sewer]",
+            "moving": false
+          },
+          {
+            "id": "tag_gunplanted",
+            "name": "Gunplanted",
+            "tier": "Inmate",
+            "price": 475,
+            "hours": 4.8,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Gunplanted]",
+            "moving": false
+          },
+          {
+            "id": "tag_rebel_without_a_gun",
+            "name": "Rebel Without A Gun",
+            "tier": "Inmate",
+            "price": 550,
+            "hours": 5.5,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Rebel Without A Gun]",
+            "moving": false
+          },
+          {
+            "id": "tag_freekill_victim",
+            "name": "Freekill Victim",
+            "tier": "Inmate",
+            "price": 600,
+            "hours": 6.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Freekill Victim]",
+            "moving": false
+          },
+          {
+            "id": "tag_ate_the_c4",
+            "name": "Ate The C4",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Ate The C4]",
+            "moving": false
+          },
+          {
+            "id": "tag_snitch",
+            "name": "Snitch",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FFD700"
+            ],
+            "special": "",
+            "text": "[Snitch]",
+            "moving": false
+          },
+          {
+            "id": "tag_teamkiller",
+            "name": "Teamkiller (Allegedly)",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Teamkiller (Allegedly)]",
+            "moving": false
+          },
+          {
+            "id": "tag_shot4shot_cheater",
+            "name": "Shot4Shot Cheater",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Shot4Shot Cheater]",
+            "moving": false
+          },
+          {
+            "id": "tag_headcrab_host",
+            "name": "Headcrab Host",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "",
+            "text": "[Headcrab Host]",
+            "moving": false
+          },
+          {
+            "id": "tag_anim_1hp",
+            "name": "1 HP (moving)",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Pulses blood red",
+            "colors": [
+              "5A0000",
+              "FF2D2D",
+              "5A0000"
+            ],
+            "special": "",
+            "text": "[1 HP]",
+            "moving": true
+          },
+          {
+            "id": "tag_anim_loading",
+            "name": "Loading... (moving)",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "The dots never finish",
+            "colors": [
+              "7D848C",
+              "FFFFFF"
+            ],
+            "special": "",
+            "text": "[Loading...]",
+            "moving": true,
+            "frames": [
+              "[Loading.]",
+              "[Loading..]",
+              "[Loading...]"
+            ]
+          },
+          {
+            "id": "tag_anim_shanked",
+            "name": "Shanked (moving)",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "7A0000",
+              "FF2D2D",
+              "7A0000"
+            ],
+            "special": "",
+            "text": "[Shanked]",
+            "moving": true
+          },
+          {
+            "id": "tag_wardens_favorite",
+            "name": "Warden's Favorite",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "4D8CFF",
+              "FFFFFF"
+            ],
+            "special": "",
+            "text": "[Warden's Favorite]",
+            "moving": false
+          },
+          {
+            "id": "tag_anim_freekill",
+            "name": "Free Kill (moving)",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Flashing warning stripes",
+            "colors": [
+              "FF2D2D",
+              "FFFFFF"
+            ],
+            "special": "alternate",
+            "text": "[Free Kill]",
+            "moving": true
+          },
+          {
+            "id": "tag_anim_wanted",
+            "name": "WANTED (moving)",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF2D2D",
+              "FFFFFF",
+              "FF2D2D"
+            ],
+            "special": "",
+            "text": "[WANTED]",
+            "moving": true
+          },
+          {
+            "id": "tag_anim_ping",
+            "name": "Ping 999 (moving)",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "Your connection, live",
+            "colors": [
+              "5CFF5C",
+              "FFEE00",
+              "FF2D2D"
+            ],
+            "special": "",
+            "text": "[Ping 999]",
+            "moving": true,
+            "frames": [
+              "[Ping 999]",
+              "[Ping 420]",
+              "[Ping 69]",
+              "[Ping 1]"
+            ]
+          },
+          {
+            "id": "tag_missing_textures",
+            "name": "Missing Textures",
+            "tier": "Kingpin",
+            "price": 4500,
+            "hours": 45.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF00FF",
+              "000000"
+            ],
+            "special": "alternate",
+            "text": "[Missing Textures]",
+            "moving": false
+          },
+          {
+            "id": "tag_error",
+            "name": "ERROR",
+            "tier": "Kingpin",
+            "price": 4650,
+            "hours": 46.5,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF2D2D"
+            ],
+            "special": "",
+            "text": "[ERROR]",
+            "moving": false
+          },
+          {
+            "id": "tag_anim_breakout",
+            "name": "Breakout (moving)",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF8C00",
+              "FFD700"
+            ],
+            "special": "",
+            "text": "[Breakout]",
+            "moving": true
+          },
+          {
+            "id": "tag_anim_alarm",
+            "name": "ALARM (moving)",
+            "tier": "Kingpin",
+            "price": 5400,
+            "hours": 54.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "strobe",
+            "text": "[ALARM]",
+            "moving": true,
+            "frames": [
+              "[ALARM]",
+              "(ALARM)",
+              "<ALARM>",
+              "(ALARM)"
+            ]
+          },
+          {
+            "id": "tag_anim_vac",
+            "name": "VAC (moving)",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Glitches with every message",
+            "colors": [
+              "FF2D2D",
+              "FFFFFF"
+            ],
+            "special": "alternate",
+            "text": "[VAC]",
+            "moving": true,
+            "frames": [
+              "[VAC]",
+              "[V4C]",
+              "[VA<]",
+              "[V@C]"
+            ]
+          },
+          {
+            "id": "tag_anim_lockdown",
+            "name": "LOCKDOWN (moving)",
+            "tier": "Kingpin",
+            "price": 7200,
+            "hours": 72.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FFD700",
+              "FF2D2D"
+            ],
+            "special": "alternate",
+            "text": "[LOCKDOWN]",
+            "moving": true
+          },
+          {
+            "id": "tag_lifer",
+            "name": "Lifer",
+            "tier": "Lifer",
+            "price": 7500,
+            "hours": 75.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF7518",
+              "FFB347"
+            ],
+            "special": "",
+            "text": "[Lifer]",
+            "moving": false
+          },
+          {
+            "id": "tag_anim_svcheats",
+            "name": "sv_cheats 1 (moving)",
+            "tier": "Lifer",
+            "price": 9000,
+            "hours": 90.0,
+            "limited": 0,
+            "description": "Types itself out like the console",
+            "colors": [
+              "4AF626"
+            ],
+            "special": "",
+            "text": "[sv_cheats 1]",
+            "moving": true,
+            "frames": [
+              "[s]",
+              "[sv_]",
+              "[sv_ch]",
+              "[sv_chea]",
+              "[sv_cheats]",
+              "[sv_cheats 1]",
+              "[sv_cheats 1]",
+              "[sv_cheats 1]"
+            ]
+          },
+          {
+            "id": "tag_escaped",
+            "name": "Escaped (moving)",
+            "tier": "Lifer",
+            "price": 12000,
+            "hours": 120.0,
+            "limited": 10,
+            "description": "",
+            "colors": [
+              "5CC8FF",
+              "FFFFFF",
+              "5CC8FF"
+            ],
+            "special": "",
+            "text": "[Escaped]",
+            "moving": true
+          },
+          {
+            "id": "tag_anim_hackusated",
+            "name": "Hackusated (moving)",
+            "tier": "Lifer",
+            "price": 12000,
+            "hours": 120.0,
+            "limited": 0,
+            "description": "New random colors with every message",
+            "colors": [],
+            "special": "strobe",
+            "text": "[Hackusated]",
+            "moving": true
+          },
+          {
+            "id": "tag_owns_the_warden",
+            "name": "Owns The Warden",
+            "tier": "Lifer",
+            "price": 18000,
+            "hours": 180.0,
+            "limited": 3,
+            "description": "",
+            "colors": [
+              "B8860B",
+              "FFD700",
+              "FFF4A3",
+              "FFD700",
+              "B8860B"
+            ],
+            "special": "",
+            "text": "[Owns The Warden]",
+            "moving": false
+          },
+          {
+            "id": "tag_anim_unbannable",
+            "name": "Unbannable (moving)",
+            "tier": "Lifer",
+            "price": 30000,
+            "hours": 300.0,
+            "limited": 3,
+            "description": "Moving gold. Only 3 will ever exist",
+            "colors": [
+              "B8860B",
+              "FFD700",
+              "FFF4A3",
+              "FFD700",
+              "B8860B"
+            ],
+            "special": "",
+            "text": "[Unbannable]",
+            "moving": true
+          }
+        ]
+      },
+      {
+        "key": "color",
+        "name": "Name colors",
+        "items": [
+          {
+            "id": "color_c4",
+            "name": "C4",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF2D2D"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_dust2",
+            "name": "Dust2",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "D8B66A"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_flashbang",
+            "name": "Flashbang",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FFFFFF"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_hostage",
+            "name": "Hostage",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF8C1A"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_night_vision",
+            "name": "Night Vision",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "5CFF5C"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_office",
+            "name": "Office",
+            "tier": "Fresh Fish",
+            "price": 175,
+            "hours": 1.8,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "E8F5B0"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_missing_texture",
+            "name": "Missing Texture",
+            "tier": "Inmate",
+            "price": 600,
+            "hours": 6.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "FF00FF"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_fresh_wound",
+            "name": "Fresh Wound",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "7A0000",
+              "FF2D2D"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_bruise",
+            "name": "Bruise",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Moves with every message",
+            "colors": [
+              "6A0DAD",
+              "9ACD32"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_console",
+            "name": "Console",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Old console green, moves with every message",
+            "colors": [
+              "2E8B2E",
+              "4AF626",
+              "D0FFD0"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_toxic_spill",
+            "name": "Toxic Spill",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Moves with every message",
+            "colors": [
+              "00B400",
+              "FFEE00"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_cherry_cola",
+            "name": "Cherry Cola",
+            "tier": "Shot Caller",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "Moves with every message",
+            "colors": [
+              "8B0000",
+              "C0392B",
+              "F5E6CC"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_corrupted",
+            "name": "Corrupted",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "9B30FF",
+              "808080"
+            ],
+            "special": "alternate",
+            "moving": false
+          },
+          {
+            "id": "color_vaporwave",
+            "name": "Vaporwave",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Moves with every message",
+            "colors": [
+              "FF4FD8",
+              "9B5CFF",
+              "4FE3FF"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_chrome",
+            "name": "Chrome",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "A shine that runs along your name",
+            "colors": [
+              "8C8C8C",
+              "E0E0E0",
+              "FFFFFF",
+              "E0E0E0",
+              "8C8C8C"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_gold",
+            "name": "Gold",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "",
+            "colors": [
+              "B8860B",
+              "FFD700",
+              "FFF4A3",
+              "FFD700",
+              "B8860B"
+            ],
+            "special": "",
+            "moving": false
+          },
+          {
+            "id": "color_holo",
+            "name": "Holo",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Pastel holo sticker shimmer",
+            "colors": [
+              "FFB3DE",
+              "B3FFE0",
+              "D3B3FF",
+              "B3E5FF"
+            ],
+            "special": "flow",
+            "moving": true
+          },
+          {
+            "id": "color_rainbow_puke",
+            "name": "Rainbow Puke",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": "rainbow",
+            "moving": false
+          },
+          {
+            "id": "color_strobe",
+            "name": "Strobe",
+            "tier": "Lifer",
+            "price": 12000,
+            "hours": 120.0,
+            "limited": 0,
+            "description": "New random colors with every message",
+            "colors": [],
+            "special": "strobe",
+            "moving": false
+          }
+        ]
+      },
+      {
+        "key": "bhop",
+        "name": "Bunny hop",
+        "items": [
+          {
+            "id": "bhop",
+            "name": "Bunny hop",
+            "tier": "Inmate",
+            "price": 450,
+            "hours": 4.5,
+            "limited": 0,
+            "description": "",
+            "colors": [],
+            "special": ""
+          }
+        ]
+      },
+      {
+        "key": "knife",
+        "name": "Knives",
+        "items": [
+          {
+            "id": "knife_sog_bowie",
+            "name": "Bowie | SOG",
+            "tier": "Inmate",
+            "price": 350,
+            "hours": 3.5,
+            "limited": 0,
+            "description": "Model by yumyumshisha (gamebanana.com/mods/212724)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_falchion_ch",
+            "name": "Falchion | Case Hardened",
+            "tier": "Shot Caller",
+            "price": 1100,
+            "hours": 11.0,
+            "limited": 0,
+            "description": "Model by RARE SPORT (gamebanana.com/mods/508877)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_gut_printstream",
+            "name": "Gut Knife | Printstream",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "Model by Grunt Person (gamebanana.com/mods/744672)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_m9_sketch",
+            "name": "M9 Bayonet | Sketch",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Model by Grunt Person (gamebanana.com/mods/750197)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_karambit_blackcrystal",
+            "name": "Karambit | Black Crystal",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Model by D@RKN3SS (gamebanana.com/mods/434095)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_daggers_red",
+            "name": "Daggers | Red",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "Model by Purplejohn44 (gamebanana.com/mods/374791)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_skeleton_fade",
+            "name": "Skeleton | Fade",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Model by RARE SPORT (gamebanana.com/mods/512114)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_talon_printstream",
+            "name": "Talon | Printstream",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "Model by Grunt Person (gamebanana.com/mods/754604)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_flip_fade",
+            "name": "Flip Knife | Fade",
+            "tier": "Kingpin",
+            "price": 4500,
+            "hours": 45.0,
+            "limited": 0,
+            "description": "Model by Purplejohn44 (gamebanana.com/mods/378108)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_karambit_hyperbeast",
+            "name": "Karambit | Hyper Beast",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Model by Pomper (gamebanana.com/mods/212855)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_m9_fade",
+            "name": "M9 Bayonet | Fade",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Model by ThePedro004 (gamebanana.com/mods/212833)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_butterfly_slaughter",
+            "name": "Butterfly | Slaughter",
+            "tier": "Kingpin",
+            "price": 5400,
+            "hours": 54.0,
+            "limited": 0,
+            "description": "Model by D A N I L (gamebanana.com/mods/518488)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_karambit_crimson",
+            "name": "Karambit | Crimson Web",
+            "tier": "Kingpin",
+            "price": 5400,
+            "hours": 54.0,
+            "limited": 0,
+            "description": "Model by renko_ (gamebanana.com/mods/212871)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_butterfly_galaxy",
+            "name": "Butterfly | Galaxy",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Model by KodigoCSSV34 (gamebanana.com/mods/212823)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_m9_gamma",
+            "name": "M9 Bayonet | Gamma Doppler",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Model by Corporal_Shephard (gamebanana.com/mods/212743)",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "knife_karambit_printstream",
+            "name": "Karambit | Printstream",
+            "tier": "Kingpin",
+            "price": 7200,
+            "hours": 72.0,
+            "limited": 0,
+            "description": "Model by Grunt Person (gamebanana.com/mods/752501)",
+            "colors": [],
+            "special": ""
+          }
+        ]
+      },
+      {
+        "key": "skin",
+        "name": "Skins",
+        "items": [
+          {
+            "id": "skin_jail_prisoner_p2",
+            "name": "Jail Prisoner | Gray",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Model by DottierZaik (gamebanana.com/mods/362223), T team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_jail_prisoner_pc",
+            "name": "Jail Prisoner | Khaki",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Model by DottierZaik (gamebanana.com/mods/362223), T team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_jail_prisoner_p",
+            "name": "Jail Prisoner | Orange",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Model by DottierZaik (gamebanana.com/mods/362223), T team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_dekalb_prisoner",
+            "name": "Dekalb Prisoner",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "Model by Natalya (gamebanana.com/mods/220348), T team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_pursuit_cop",
+            "name": "Pursuit Cop",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "Model by Kodua (gamebanana.com/mods/323314), CT team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_funny_rat",
+            "name": "Funny Rat",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_metro_cop",
+            "name": "Metro Cop",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Model by ElysiumLeoSK (gamebanana.com/mods/220197), CT team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_crocodile_gena",
+            "name": "Crocodile Gena",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Model uploaded by natko (gamebanana.com/mods/220252), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_funny_frog",
+            "name": "Funny Frog",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Model by debugempty, ported by ransmi (gamebanana.com/mods/597330), CT team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_funny_frog_red",
+            "name": "Funny Frog (red)",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Model by debugempty, ported by ransmi (gamebanana.com/mods/597330), T team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_otis_cow",
+            "name": "Otis the Cow",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Model by krix-hvter (gamebanana.com/mods/564066), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_bender",
+            "name": "Bender",
+            "tier": "Shot Caller",
+            "price": 2100,
+            "hours": 21.0,
+            "limited": 0,
+            "description": "Model by vad36 (gamebanana.com/mods/220256), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_funny_rat_clown",
+            "name": "Funny Rat (clown)",
+            "tier": "Shot Caller",
+            "price": 2100,
+            "hours": 21.0,
+            "limited": 0,
+            "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_funny_rat_cowboy",
+            "name": "Funny Rat (cowboy)",
+            "tier": "Shot Caller",
+            "price": 2100,
+            "hours": 21.0,
+            "limited": 0,
+            "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_baggy_skeleton",
+            "name": "Baggy Jeans Skeleton",
+            "tier": "Kingpin",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Model by Gruchk, ported by nwrz0p (gamebanana.com/mods/564728), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_bart",
+            "name": "Bart Simpson",
+            "tier": "Kingpin",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Model by TechKnow (gamebanana.com/mods/395806), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_homer",
+            "name": "Homer Simpson",
+            "tier": "Kingpin",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Model by S-Low (gamebanana.com/mods/395806), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_big_bunny",
+            "name": "Big Bunny",
+            "tier": "Kingpin",
+            "price": 2700,
+            "hours": 27.0,
+            "limited": 0,
+            "description": "Model by Snah (gamebanana.com/mods/220260), any team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_tf2_skeleton_blue",
+            "name": "TF2 Skeleton (blue)",
+            "tier": "Kingpin",
+            "price": 2700,
+            "hours": 27.0,
+            "limited": 0,
+            "description": "Model by vad36 (gamebanana.com/mods/220255), CT team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_tf2_skeleton_red",
+            "name": "TF2 Skeleton (red)",
+            "tier": "Kingpin",
+            "price": 2700,
+            "hours": 27.0,
+            "limited": 0,
+            "description": "Model by vad36 (gamebanana.com/mods/220255), T team",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "skin_ronald_mcdonald",
+            "name": "Ronald McDonald",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "Model by Knifelemon (gamebanana.com/mods/220306), any team",
+            "colors": [],
+            "special": ""
+          }
+        ]
+      },
+      {
+        "key": "trail",
+        "name": "Trails",
+        "items": [
+          {
+            "id": "trail_blue",
+            "name": "Blue",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "A blue trail",
+            "colors": [
+              "3080FF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_green",
+            "name": "Green",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "A green trail",
+            "colors": [
+              "40D040"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_red",
+            "name": "Red",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "A red trail",
+            "colors": [
+              "FF3030"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_white",
+            "name": "White",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "A white trail",
+            "colors": [
+              "FFFFFF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_purple",
+            "name": "Purple",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "A purple trail",
+            "colors": [
+              "A040FF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_gold",
+            "name": "Gold",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "A gold trail",
+            "colors": [
+              "FFC800"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_toxic",
+            "name": "Toxic",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "Animated, green to lime",
+            "colors": [
+              "00FF40",
+              "C0FF00"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_fire",
+            "name": "Fire",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Animated, red to orange to yellow",
+            "colors": [
+              "FF2000",
+              "FF8000",
+              "FFD000"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_ice",
+            "name": "Ice",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Animated, icy blue and white",
+            "colors": [
+              "60E0FF",
+              "2060FF",
+              "FFFFFF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "trail_rainbow",
+            "name": "Rainbow",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Animated, cycles through every color",
+            "colors": [],
+            "special": "rainbow"
+          }
+        ]
+      },
+      {
+        "key": "tracer",
+        "name": "Tracers",
+        "items": [
+          {
+            "id": "tracer_blue",
+            "name": "Blue",
+            "tier": "Inmate",
+            "price": 475,
+            "hours": 4.8,
+            "limited": 0,
+            "description": "Bullets leave a blue tracer",
+            "colors": [
+              "3080FF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "tracer_green",
+            "name": "Green",
+            "tier": "Inmate",
+            "price": 475,
+            "hours": 4.8,
+            "limited": 0,
+            "description": "Bullets leave a green tracer",
+            "colors": [
+              "40FF40"
+            ],
+            "special": ""
+          },
+          {
+            "id": "tracer_red",
+            "name": "Red",
+            "tier": "Inmate",
+            "price": 475,
+            "hours": 4.8,
+            "limited": 0,
+            "description": "Bullets leave a red tracer",
+            "colors": [
+              "FF3030"
+            ],
+            "special": ""
+          },
+          {
+            "id": "tracer_rainbow",
+            "name": "Rainbow",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Animated, the tracer color cycles through every color",
+            "colors": [],
+            "special": "rainbow"
+          }
+        ]
+      },
+      {
+        "key": "death",
+        "name": "Death effects",
+        "items": [
+          {
+            "id": "death_sparks",
+            "name": "Sparks",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Sparks fly where you die",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "death_smoke",
+            "name": "Smoke",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "A puff of smoke where you die",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "death_confetti",
+            "name": "Confetti",
+            "tier": "Shot Caller",
+            "price": 2100,
+            "hours": 21.0,
+            "limited": 0,
+            "description": "Colorful confetti bursts where you die",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "death_explode",
+            "name": "Explode",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "You blow up where you die (looks only, no damage)",
+            "colors": [],
+            "special": ""
+          }
+        ]
+      },
+      {
+        "key": "paint",
+        "name": "Paintball",
+        "items": [
+          {
+            "id": "paint_blue",
+            "name": "Blue",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Bullets splat blue paint on walls",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "paint_green",
+            "name": "Green",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Bullets splat green paint on walls",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "paint_red",
+            "name": "Red",
+            "tier": "Shot Caller",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Bullets splat red paint on walls",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "paint_rainbow",
+            "name": "Rainbow",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "Every bullet splats a random color",
+            "colors": [],
+            "special": ""
+          }
+        ]
+      },
+      {
+        "key": "gun",
+        "name": "Gun tints",
+        "items": [
+          {
+            "id": "gun_gold",
+            "name": "Gold tint",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Your weapon in gold. You see it tinted too on the 10 main guns, other guns get a gold glow",
+            "colors": [
+              "FFC800"
+            ],
+            "special": ""
+          },
+          {
+            "id": "gun_ice",
+            "name": "Ice blue tint",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Your weapon in ice blue. You see it tinted too on the 10 main guns, other guns get a ice blue glow",
+            "colors": [
+              "60D0FF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "gun_toxic",
+            "name": "Toxic green tint",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Your weapon in toxic green. You see it tinted too on the 10 main guns, other guns get a toxic green glow",
+            "colors": [
+              "40FF20"
+            ],
+            "special": ""
+          },
+          {
+            "id": "gun_rainbow",
+            "name": "Rainbow flow",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Your weapon flows through every color, in first person too on the 10 main guns",
+            "colors": [],
+            "special": "rainbow"
+          }
+        ]
+      },
+      {
+        "key": "grenade",
+        "name": "Grenades",
+        "items": [
+          {
+            "id": "nade_banana",
+            "name": "Banana grenades",
+            "tier": "Fresh Fish",
+            "price": 600,
+            "hours": 6.0,
+            "limited": 0,
+            "description": "Throw a banana. Peels everywhere",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_melon",
+            "name": "Watermelon grenades",
+            "tier": "Fresh Fish",
+            "price": 600,
+            "hours": 6.0,
+            "limited": 0,
+            "description": "Throw a watermelon. It bursts into chunks",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_cone",
+            "name": "Traffic cone grenades",
+            "tier": "Fresh Fish",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Throw a traffic cone. Cones fly out with a car horn",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_chair",
+            "name": "Office chair grenades",
+            "tier": "Shot Caller",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "Throw a full office chair. Squeaky chairs everywhere",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_toilet",
+            "name": "Toilet grenades",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Throw a toilet. It flushes when it goes off",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_doll",
+            "name": "Creepy doll grenades",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Throw a doll. It laughs like a madman when it goes off",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_toxic",
+            "name": "Toxic grenades",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Green glowing grenades with a trail, a toxic shockwave and sparks",
+            "colors": [
+              "39FF14"
+            ],
+            "special": ""
+          },
+          {
+            "id": "nade_void",
+            "name": "Void grenades",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Purple glowing grenades with a trail and a purple shockwave",
+            "colors": [
+              "8A2BE2"
+            ],
+            "special": ""
+          },
+          {
+            "id": "nade_plasma",
+            "name": "Plasma grenades",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Cyan grenades that burst in three stacked shockwaves",
+            "colors": [
+              "00E5FF"
+            ],
+            "special": ""
+          },
+          {
+            "id": "nade_breen",
+            "name": "Breen bust grenades",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "Throw a stone bust. It shatters",
+            "colors": [],
+            "special": ""
+          },
+          {
+            "id": "nade_inferno",
+            "name": "Inferno grenades",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Grenades that flicker red and orange in flight and go off in a fiery nova",
+            "colors": [
+              "FF3000",
+              "FFB000"
+            ],
+            "special": ""
+          },
+          {
+            "id": "nade_hula",
+            "name": "Hula party grenades",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "A rainbow hula doll with a trail. Shouts it's a party and explodes into confetti",
+            "colors": [],
+            "special": "rainbow"
+          },
+          {
+            "id": "nade_party",
+            "name": "Party grenades",
+            "tier": "Kingpin",
+            "price": 5400,
+            "hours": 54.0,
+            "limited": 0,
+            "description": "Rainbow grenades that change color in flight and explode into confetti",
+            "colors": [],
+            "special": "rainbow"
+          }
+        ]
+      },
+      {
+        "key": "bad",
+        "name": "Rows that must be dropped",
+        "items": [
+          {
+            "name": "No price"
+          },
+          {
+            "price": 5
+          }
+        ]
+      }
+    ]
+  }
 }

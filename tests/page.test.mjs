@@ -24,9 +24,9 @@ test('every map has a card, a readable name and a screenshot slot', () => {
   assert.equal((html.match(/data-map="/g) ?? []).length, 18);
 });
 
-test('the page order: Discord, joining, live, features, maps, rules, community', () => {
+test('the page order: joining, Discord, live, shop, features, maps, rules, community', () => {
   const at = (s) => html.indexOf(s);
-  const order = ['Join the Discord', 'Play now', 'id="status"', 'id="different"', 'id="maps"', 'id="rules"', 'id="community"'];
+  const order = ['Play now', 'Join the Discord', 'id="status"', 'id="shop"', 'id="different"', 'id="maps"', 'id="rules"', 'id="community"'];
   order.forEach((s) => assert.ok(at(s) > 0, s));
   for (let i = 1; i < order.length; i++) assert.ok(at(order[i - 1]) < at(order[i]), `${order[i - 1]} before ${order[i]}`);
 });
@@ -39,9 +39,9 @@ test('joining: one Discord invite, a real game address in every place', () => {
   assert.doesNotMatch(html, /steam:\/\/connect/, 'keep run links until a connect link is tried from a real client');
   assert.ok(html.includes(join(addr)), 'Play now');
   assert.match(text, /Open Counter-Strike: Source first, then click Play now\./, 'says to open the game first');
-  assert.ok(html.includes(`<code id="addr-main">${addr}</code>`));
-  assert.ok(html.includes(`connect ${addr}`));
-  assert.equal(html.match(/40\.160\.250\.242:27015/g).length, 3, 'one address, three copies: link, code, console');
+  assert.ok(html.includes(`<code id="connect-cmd">connect ${addr}</code>`), 'the box holds the whole console command');
+  assert.match(html, /<button class="copy" type="button" data-copy="connect-cmd" hidden>/, 'Copy copies the command, not just the address');
+  assert.equal(html.match(/40\.160\.250\.242:27015/g).length, 2, 'one address, two copies: Play now and the console command');
   assert.doesNotMatch(html, /203\.0\.113\.|\[(MAIN|BACKUP) ADDRESS\]/, 'no placeholder addresses');
   assert.doesNotMatch(html, /ply\.gg|147\.185\.221\.218|addr-backup/, 'the old playit addresses are gone');
   assert.doesNotMatch(html, /(192\.168|10\.\d+\.\d+|172\.(1[6-9]|2\d|3[01]))\.\d+/, 'no home LAN address');
@@ -59,6 +59,9 @@ test('rules: six sections in one swappable block', () => {
 });
 
 test('works without JavaScript: the live parts say "Status unavailable" until data arrives', () => {
+  assert.match(html, /<div class="tryon" hidden>/, 'Try it on needs JavaScript, so it starts hidden');
+  assert.doesNotMatch(html, /class="tryon-chat"[^>]*aria-live/, 'the preview box is not read out on every key typed');
+  assert.match(html, /<p class="sr-only" id="try-said" aria-live="polite"><\/p>/, 'one short announcement instead');
   assert.equal((html.match(/data-when="unavailable"/g) ?? []).length, 2);
   for (const m of html.matchAll(/<div data-when="live"([^>]*)>/g)) assert.match(m[1], /hidden/);
   for (const m of html.matchAll(/<button[^>]*data-copy[^>]*>/g)) assert.match(m[0], /hidden/, 'copy buttons appear only with JS');
@@ -137,4 +140,13 @@ test('wide screens: the kill feed shares the top row with the logo, the player c
   assert.match(wide, /grid-template-areas: 'logo feed' 'menu hud';/);
   assert.match(wide, /\.menu-side \{ display: contents; \}/, 'the logo and menu are grid items of their own, so the feed lines up with the logo');
   assert.match(wide, /\.feed \{ grid-area: feed; align-self: start; \}/);
+});
+
+test('the shop: a baked list or the "not available" line between the markers, and a link to it in both menus', () => {
+  const block = html.match(/<!-- SHOP START[\s\S]*?<!-- SHOP END -->/)?.[0] ?? '';
+  assert.ok(block, 'markers present');
+  assert.ok(block.includes('class="shop-list"') || block.includes('class="shop-off"'));
+  for (const d of block.matchAll(/<details[^>]*>/g)) assert.doesNotMatch(d[0], /\sopen/, 'categories start collapsed, so the shop does not push the rest of the page down');
+  assert.equal((html.match(/href="#shop"/g) ?? []).length, 2, 'top bar and first-screen links');
+  assert.match(text, /!shop/);
 });

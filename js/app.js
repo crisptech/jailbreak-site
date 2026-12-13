@@ -1,6 +1,7 @@
-// Copy buttons, the kill feed, the live status, the player panel and the scoreboard. Everything else on the page works without this file.
+// Copy buttons, the kill feed, the live status, the player panel, the scoreboard and the live shop list. Everything else on the page works without this file.
 import { ago, board, BOARDS, duration, formatNumber, freshness, hasPanelData, lastSeen, mapFile, mapName, onlinePlayers, realKills, serverDetails, source, wins } from './stats.js';
 import { makeFeed, weaponIcon, WEAPONS } from './feed.js';
+import { chatLine, earnText, HALO, isDark, shopModel, shopTree, toDOM } from './shop.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -136,6 +137,8 @@ async function live() {
     for (const k of Array.isArray(stats.feed) ? stats.feed : []) if (k?.at) k.at = move(k.at);
     for (const f of ['map_started', 'started']) if (stats.server?.[f]) stats.server[f] = move(stats.server[f]);
   }
+  // Prices do not go stale like a player count: the shop list comes from any readable file, old or not.
+  shop(stats, src.sample);
   const fresh = freshness(stats);
   if (!fresh.ok) {
     // The page already says "Status unavailable"; add when the last numbers came in, if there were any.
@@ -166,6 +169,85 @@ async function live() {
   mapBars(stats, known);
   serverPanel(stats, known);
   feed.real(realKills(stats));
+}
+
+// The shop: the live list replaces the one baked into the page (tools/shop.mjs). No shop block, and the baked one stays.
+function shop(stats, sample) {
+  const model = shopModel(stats);
+  const box = document.querySelector('.shop');
+  const old = box?.querySelector('.shop-list, .shop-off');
+  if (!model || !old) return;
+  const open = new Set([...box.querySelectorAll('.shop-cat[open]')].map((d) => d.dataset.cat));
+  const list = document.createElement('div');
+  list.className = 'shop-list';
+  list.dataset.items = String(model.items);
+  for (const node of shopTree(model)) {
+    const el = toDOM(node);
+    el.open = open.has(el.dataset.cat);
+    list.append(el);
+  }
+  old.replaceWith(list);
+  set('shop-rate', model.rate.toLocaleString('en-US'));
+  const earn = earnText(model.earn);
+  if (earn) set('shop-earn', earn);
+  if (Number.isFinite(model.earn.round_min_players)) set('shop-min', String(model.earn.round_min_players));
+  show('shop-sample', sample);
+  tryOn(model);
+}
+
+// Try it on: pick a tag and a name colour, see three chat messages the way the game would draw them.
+const LINES = ['warden can we play soccer', 'nice laser', 'gg'];
+function tryOn(model) {
+  const box = document.querySelector('.tryon');
+  if (!box) return;
+  const items = (key) => model.categories.find((c) => c.key === key)?.items ?? [];
+  const tags = items('tag').filter((i) => i.text);
+  const colors = items('color');
+  if (!tags.length && !colors.length) return;
+  const fill = (select, list) => {
+    list.forEach((item, i) => {
+      const option = document.createElement('option');
+      option.value = String(i);
+      option.textContent = `${item.text || item.name} (${item.price ? `${item.price.toLocaleString('en-US')} ${model.currency}` : 'Free'})`;
+      select.append(option);
+    });
+  };
+  const [name, team, tag, color, level, dead] = ['try-name', 'try-team', 'try-tag', 'try-color', 'try-level', 'try-dead'].map((id) => document.getElementById(id));
+  fill(tag, tags);
+  fill(color, colors);
+  const chat = box.querySelector('.tryon-chat');
+  const hue = () => Math.floor(Math.random() * 360);
+  // Screen readers hear one line once things settle, not three lines after every key typed.
+  const said = document.getElementById('try-said');
+  let quiet;
+  const announce = () => {
+    clearTimeout(quiet);
+    quiet = setTimeout(() => (said.textContent = chat.firstElementChild?.textContent ?? ''), 800);
+  };
+  const draw = (speak = true) => {
+    const who = name.value.trim() || 'Prisoner';
+    const lv = Math.min(999, Math.max(1, Math.floor(Number(level.value)) || 1));
+    chat.replaceChildren(
+      ...LINES.map((message, k) => {
+        const p = document.createElement('p');
+        // A strobe picks two random hues per message; the tag and the name share them, as on the server.
+        const strobe = [hue(), hue()];
+        for (const run of chatLine({ name: who, team: team.value, level: lv, dead: dead.checked, tag: tags[tag.value] ?? null, color: colors[color.value] ?? null, message, k, strobe })) {
+          const span = document.createElement('span');
+          span.textContent = run.text; // the visitor's own typing: text only
+          if (run.color) span.style.color = `#${run.color}`;
+          if (run.color && isDark(run.color)) span.style.textShadow = HALO; // black letters stay readable on the dark box
+          p.append(span);
+        }
+        return p;
+      }),
+    );
+    if (speak) announce();
+  };
+  for (const el of [name, level]) el.addEventListener('input', draw);
+  for (const el of [team, tag, color, dead]) el.addEventListener('change', draw);
+  draw(false);
+  box.hidden = false;
 }
 
 // The player count opens a panel: who is on, and what the server says about itself. It sits under the count, not over the page.
