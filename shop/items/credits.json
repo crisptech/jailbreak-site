@@ -1,0 +1,328 @@
+{
+ "knife_m9_gamma": {
+  "title": "M9 Bayonet Gamma Doppler",
+  "author": "Corporal_Shephard",
+  "url": "https://gamebanana.com/mods/212743"
+ },
+ "knife_karambit_crimson": {
+  "title": "Karambit Crimson Web for CSS",
+  "author": "renko_",
+  "url": "https://gamebanana.com/mods/212871"
+ },
+ "knife_karambit_hyperbeast": {
+  "title": "Karambit HyperBeast",
+  "author": "Pomper",
+  "url": "https://gamebanana.com/mods/212855"
+ },
+ "knife_daggers_red": {
+  "title": "Dagger Red Skin",
+  "author": "Purplejohn44",
+  "url": "https://gamebanana.com/mods/374791"
+ },
+ "knife_karambit_printstream": {
+  "title": "Karambit - Prinstream",
+  "author": "Grunt Person",
+  "url": "https://gamebanana.com/mods/752501"
+ },
+ "knife_butterfly_galaxy": {
+  "title": "KnifeButterfly-GalaxyT9X3",
+  "author": "KodigoCSSV34",
+  "url": "https://gamebanana.com/mods/212823"
+ },
+ "knife_butterfly_slaughter": {
+  "title": "Butterfly Knife - Slaughter for CSS",
+  "author": "D A N I L",
+  "url": "https://gamebanana.com/mods/518488"
+ },
+ "knife_m9_fade": {
+  "title": "M9 Bayonet Fade (M9 Phrobis III Fade)",
+  "author": "ThePedro004",
+  "url": "https://gamebanana.com/mods/212833"
+ },
+ "knife_flip_fade": {
+  "title": "Flip Knife Fade",
+  "author": "Purplejohn44",
+  "url": "https://gamebanana.com/mods/378108"
+ },
+ "knife_talon_printstream": {
+  "title": "Talon Knife - Prinstream",
+  "author": "Grunt Person",
+  "url": "https://gamebanana.com/mods/754604"
+ },
+ "knife_skeleton_fade": {
+  "title": "Skeleton Knife - Fade",
+  "author": "RARE SPORT",
+  "url": "https://gamebanana.com/mods/512114"
+ },
+ "knife_karambit_blackcrystal": {
+  "title": "Black Crystal Karambit",
+  "author": "D@RKN3SS",
+  "url": "https://gamebanana.com/mods/434095"
+ },
+ "knife_m9_sketch": {
+  "title": "M9 Bayonet - Sketch",
+  "author": "Grunt Person",
+  "url": "https://gamebanana.com/mods/750197"
+ },
+ "knife_gut_printstream": {
+  "title": "Gut Knife - Prinstream (Field-Tested)",
+  "author": "Grunt Person",
+  "url": "https://gamebanana.com/mods/744672"
+ },
+ "knife_falchion_ch": {
+  "title": "Falchion Knife - Case Hardened",
+  "author": "RARE SPORT",
+  "url": "https://gamebanana.com/mods/508877"
+ },
+ "knife_sog_bowie": {
+  "title": "SOG Bowie Knife",
+  "author": "yumyumshisha",
+  "url": "https://gamebanana.com/mods/212724"
+ },
+ "skin_deadpool": {
+  "title": "Deadpool",
+  "author": "natko",
+  "url": "https://gamebanana.com/mods/218777",
+  "also": "model and textures by Capcom, recompile by xplor3r",
+  "studio": "Capcom"
+ },
+ "skin_deadpool_pm": {
+  "title": "Deadpool [PM]",
+  "author": "nereo",
+  "url": "https://gamebanana.com/mods/654321"
+ },
+ "skin_captain_america": {
+  "title": "Captain America",
+  "author": "vad36",
+  "url": "https://gamebanana.com/mods/220315"
+ },
+ "skin_thor": {
+  "title": "Marvel Rivals Thor player model for Garry's Mod",
+  "author": "Majka",
+  "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3439027764",
+  "also": "model by NetEase Games",
+  "studio": "NetEase Games"
+ },
+ "skin_spiderman": {
+  "title": "Amazing Spider-Man 2 Player Model for Garry's Mod",
+  "author": "DeltaWolf",
+  "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=188506510"
+ },
+ "skin_joker": {
+  "title": "Arkham City Joker player model for Garry's Mod",
+  "author": "True",
+  "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=467140020",
+  "also": "model by Rocksteady Studios",
+  "studio": "Rocksteady Studios"
+ },
+ "skin_catwoman": {
+  "title": "Catwoman",
+  "author": "vad36",
+  "url": "https://gamebanana.com/mods/218754",
+  "also": "model and textures by Warner Bros Games, recompile by xplor3r",
+  "studio": "Warner Bros Games"
+ },
+ "skin_harley": {
+  "title": "Harley Quinn",
+  "author": "s-low",
+  "url": "https://gamebanana.com/mods/218760",
+  "also": "model and textures by Warner Bros Games, recompile by xplor3r",
+  "studio": "Warner Bros Games"
+ },
+ "skin_titan_joker": {
+  "title": "Titan Joker",
+  "author": "Kodua",
+  "url": "https://gamebanana.com/mods/313872",
+  "also": "from Batman: Arkham Asylum by Rocksteady Studios",
+  "studio": "Rocksteady Studios"
+ },
+ "skin_batman": {
+  "title": "Arkham City Batman player model for Garry's Mod",
+  "author": "MatMADNESS and PlumpZombie",
+  "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3339689455",
+  "also": "model by Rocksteady Studios",
+  "studio": "Rocksteady Studios"
+ },
+ "skin_funny_rat": {
+  "title": "Funny Rat Playermodel(7 hats)",
+  "author": "nwrz0p",
+  "url": "https://gamebanana.com/mods/565493"
+ },
+ "skin_funny_rat_clown": {
+  "title": "Funny Rat Playermodel(7 hats)",
+  "author": "nwrz0p",
+  "url": "https://gamebanana.com/mods/565493"
+ },
+ "skin_funny_rat_cowboy": {
+  "title": "Funny Rat Playermodel(7 hats)",
+  "author": "nwrz0p",
+  "url": "https://gamebanana.com/mods/565493"
+ },
+ "skin_baggy_skeleton": {
+  "title": "BAGGY JEANS SKELETON | Playermodel",
+  "author": "nwrz0p",
+  "url": "https://gamebanana.com/mods/564728",
+  "also": "model by Gruchk"
+ },
+ "skin_tf2_skeleton_red": {
+  "title": "Skeletons",
+  "author": "vad36",
+  "url": "https://gamebanana.com/mods/220255"
+ },
+ "skin_tf2_skeleton_blue": {
+  "title": "Skeletons",
+  "author": "vad36",
+  "url": "https://gamebanana.com/mods/220255"
+ },
+ "skin_funny_frog_red": {
+  "title": "Funny Frog [PM]",
+  "author": "ransmi",
+  "url": "https://gamebanana.com/mods/597330",
+  "also": "model by debugempty"
+ },
+ "skin_funny_frog": {
+  "title": "Funny Frog [PM]",
+  "author": "ransmi",
+  "url": "https://gamebanana.com/mods/597330",
+  "also": "model by debugempty"
+ },
+ "skin_big_bunny": {
+  "title": "Big Bunny",
+  "author": "Moltard",
+  "url": "https://gamebanana.com/mods/220260",
+  "also": "model by Snah"
+ },
+ "skin_crocodile_gena": {
+  "title": "Crocodile Gena",
+  "author": "natko",
+  "url": "https://gamebanana.com/mods/220252"
+ },
+ "skin_bender": {
+  "title": "Bender",
+  "author": "natko",
+  "url": "https://gamebanana.com/mods/220256",
+  "also": "model by vad36"
+ },
+ "skin_otis_cow": {
+  "title": "Otis The Cow From Barnyard For CSS",
+  "author": "krix-hvter",
+  "url": "https://gamebanana.com/mods/564066"
+ },
+ "skin_homer": {
+  "title": "Homer + Bart server player skins CS:S",
+  "author": "Spacetosunset",
+  "url": "https://gamebanana.com/mods/395806",
+  "also": "Homer by S-Low, Bart by TechKnow"
+ },
+ "skin_bart": {
+  "title": "Homer + Bart server player skins CS:S",
+  "author": "Spacetosunset",
+  "url": "https://gamebanana.com/mods/395806",
+  "also": "Homer by S-Low, Bart by TechKnow"
+ },
+ "skin_ronald_mcdonald": {
+  "title": "Ronald McDonald",
+  "author": "Moltard",
+  "url": "https://gamebanana.com/mods/220306",
+  "also": "model by Knifelemon"
+ },
+ "skin_dekalb_prisoner": {
+  "title": "Dekalb County Prisoner",
+  "author": "Natalya",
+  "url": "https://gamebanana.com/mods/220348"
+ },
+ "skin_jail_prisoner_p": {
+  "title": "Jail Prisoner Skinsss",
+  "author": "DottierZaik",
+  "url": "https://gamebanana.com/mods/362223"
+ },
+ "skin_jail_prisoner_p2": {
+  "title": "Jail Prisoner Skinsss",
+  "author": "DottierZaik",
+  "url": "https://gamebanana.com/mods/362223"
+ },
+ "skin_jail_prisoner_pc": {
+  "title": "Jail Prisoner Skinsss",
+  "author": "DottierZaik",
+  "url": "https://gamebanana.com/mods/362223"
+ },
+ "skin_pursuit_cop": {
+  "title": "Pursuit Cop",
+  "author": "Kodua",
+  "url": "https://gamebanana.com/mods/323314"
+ },
+ "skin_metro_cop": {
+  "title": "Half Life: Alyx's Metro Cop",
+  "author": "ElysiumLeoSK",
+  "url": "https://gamebanana.com/mods/220197"
+ },
+ "hat_cone": {
+  "author": "Valve"
+ },
+ "hat_milk": {
+  "author": "Valve"
+ },
+ "hat_bucket": {
+  "author": "Valve"
+ },
+ "hat_pot": {
+  "author": "Valve"
+ },
+ "hat_lampshade": {
+  "author": "Valve"
+ },
+ "hat_melon": {
+  "author": "Valve"
+ },
+ "hat_box": {
+  "author": "Valve"
+ },
+ "hat_cactus": {
+  "author": "Valve"
+ },
+ "hat_sunhat": {
+  "author": "Valve"
+ },
+ "hat_plant": {
+  "author": "Valve"
+ },
+ "hat_breen": {
+  "author": "Valve"
+ },
+ "hat_doom_mask": {
+  "title": "Doctor Doom Playermodel",
+  "author": "Jake",
+  "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=554120392",
+  "also": "cut from the Doom player model for this server"
+ },
+ "hat_doom_hood": {
+  "title": "Doctor Doom Playermodel",
+  "author": "Jake",
+  "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=554120392",
+  "also": "cut from the Doom player model for this server"
+ },
+ "nade_melon": {
+  "author": "Valve"
+ },
+ "nade_banana": {
+  "author": "Valve"
+ },
+ "nade_cone": {
+  "author": "Valve"
+ },
+ "nade_chair": {
+  "author": "Valve"
+ },
+ "nade_toilet": {
+  "author": "Valve"
+ },
+ "nade_doll": {
+  "author": "Valve"
+ },
+ "nade_breen": {
+  "author": "Valve"
+ },
+ "nade_hula": {
+  "author": "Valve"
+ }
+}

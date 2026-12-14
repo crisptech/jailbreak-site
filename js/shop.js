@@ -4,6 +4,8 @@
 // (js/app.js) and an HTML string for tools/shop.mjs, which bakes the list into index.html so it shows without JavaScript
 // (the game's in-game browser). Item text comes from the server config: always inserted as text, never as HTML.
 
+import { fxPreview } from './fx.js';
+
 /** Smokes an active player earns in an hour when the server does not say. */
 export const DEFAULT_RATE = 100;
 
@@ -32,6 +34,9 @@ export function earnText(earn = {}) {
 
 const str = (v, max = 120) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const count = (n) => (Number.isFinite(n) && n >= 0 ? n : null);
+/** Keys that say what an effect looks like (fx.js draws from them); only short lower-case words are kept. */
+const LOOK_KEYS = ['style', 'death', 'paint', 'boom', 'effect', 'model', 'vm_skin'];
+const word = (v) => (typeof v === 'string' && /^[a-z0-9 _-]{1,24}$/i.test(v.trim()) ? v.trim() : '');
 
 /** The shop block, cleaned: categories in the server's order, items cheapest first, bad rows dropped. null when there is no usable list. */
 export function shopModel(stats) {
@@ -47,6 +52,8 @@ export function shopModel(stats) {
       items: c.items
         .filter((i) => i && str(i.name) && count(i.price) !== null)
         .map((i) => ({
+          id: str(i.id, 40).replace(/[^\w-]/g, ''),
+          look: Object.fromEntries(LOOK_KEYS.map((k) => [k, word(i[k])]).filter(([, v]) => v)),
           // The server marks moving tags in the name; the page says it with a chip instead.
           name: str(i.name, 60).replace(/\s*\(moving\)$/i, '') || str(i.name, 60),
           price: Math.round(i.price),
@@ -58,6 +65,7 @@ export function shopModel(stats) {
           special: SPECIAL[i.special] ? i.special : '',
           moving: i.moving === true,
           frames: (Array.isArray(i.frames) ? i.frames : []).map((f) => str(f, 32)).filter(Boolean).slice(0, 16),
+          group: str(i.group, 32),
         }))
         .sort((a, b) => a.price - b.price || a.name.localeCompare(b.name)),
     }))
@@ -79,8 +87,43 @@ export function playtime(price, rate = DEFAULT_RATE) {
 
 const n = (v) => v.toLocaleString('en-US');
 
-/** What an item looks like, as far as the page can show it: a tag's chat text in its colours, or colour swatches. */
+/** Where the item pictures live (one <item id>.webp each, rendered from the game's model files) and their credits. */
+export const PICTURES = 'shop/items/';
+
+/** credits.json, cleaned: { id: { title, author, url, also } }, https links to GameBanana or the Steam Workshop only.
+    An item gets a picture only when it has a credit, so no picture is ever shown without one. */
+export function pictures(credits) {
+  if (!credits || typeof credits !== 'object') return {};
+  const out = {};
+  for (const [id, c] of Object.entries(credits)) {
+    if (!/^[\w-]{1,40}$/.test(id) || !c || typeof c !== 'object') continue;
+    const author = str(c.author, 80);
+    if (!author) continue;
+    const url = /^https:\/\/(gamebanana\.com|steamcommunity\.com)\/[^\s"<>]*$/.test(c.url) ? c.url : '';
+    out[id] = { title: str(c.title, 80), author, url, also: str(c.also, 120) };
+  }
+  return out;
+}
+
+/** The server writes a model's credit into its description ("Model by vad36 (gamebanana.com/mods/220255), T team").
+    With a picture the credit line says it instead, so the description goes; a team limit stays, as a chip. */
+const CREDIT_TEXT = /\b(model|port)\b[^]*\((gamebanana\.com\/mods\/\d+|Steam Workshop \d+)\)/i;
+export function teamOnly(description) {
+  const m = description.match(/,\s*(T|CT) team\s*$/);
+  return m ? `${m[1]} only` : '';
+}
+
+/** "Model: <title> by <author>; <also>." with the title linked to the author's page; a stock prop says it is from the game. */
+function credit(pic) {
+  if (!pic.title && pic.author === 'Valve') return ['p', { class: 'shop-credit' }, ['Model: Valve, from the game.']];
+  const title = pic.title ? (pic.url ? ['a', { href: pic.url, rel: 'noopener' }, [pic.title]] : pic.title) : '';
+  return ['p', { class: 'shop-credit' }, ['Model: ', title, title ? ` by ${pic.author}` : pic.author, pic.also ? `; ${pic.also}.` : '.'].filter((x) => x !== '')];
+}
+
+/** What an item looks like, as far as the page can show it: a tag's chat text in its colours, a drawing of an effect, or colour swatches. */
 function preview(item, cat) {
+  const drawn = fxPreview(item, cat);
+  if (drawn) return drawn;
   const colors = item.special === 'rainbow' && !item.colors.length ? RAINBOW : item.colors;
   // A name colour shows on a stand-in name, the way it looks in chat and on the scoreboard. Same colouring as the chat preview,
   // still (the first message). A strobe picks new random colours every message, so the list shows it plain and its chip says Strobe.
@@ -97,17 +140,28 @@ function preview(item, cat) {
   return null;
 }
 
-function itemRow(item, rate, currency, cat) {
+function itemRow(item, rate, currency, cat, pic) {
   const tags = [];
   if (item.tier) tags.push(['span', { class: 'shop-chip' }, [item.tier]]);
   if (item.special) tags.push(['span', { class: 'shop-chip fx' }, [SPECIAL[item.special]]]);
   else if (item.moving) tags.push(['span', { class: 'shop-chip fx' }, ['Moves']]);
   if (item.limited) tags.push(['span', { class: 'shop-chip lim' }, [`Limited to ${n(item.limited)}`]]);
-  const look = preview(item, cat);
+  // A rendered model (knives, skins, hats, object grenades) shows as a picture; it loads only when its category is opened.
+  // The file loads only when its category is opened (js/app.js copies data-src to src); browsers lazy-load nothing inside a
+  // closed <details>, so without this all 68 load with the page. Without JavaScript the <noscript> copy shows instead.
+  const src = `${PICTURES}${item.id}.webp`;
+  const look = pic
+    ? ['span', { class: 'shop-pic-box' }, [
+      ['img', { class: 'shop-pic', 'data-src': src, width: '120', height: '90', decoding: 'async', alt: '' }, []],
+      ['noscript', {}, [['img', { class: 'shop-pic', src, width: '120', height: '90', loading: 'lazy', alt: '' }, []]]],
+    ]]
+    : preview(item, cat);
+  const credited = pic && CREDIT_TEXT.test(item.description);
+  if (credited && teamOnly(item.description)) tags.push(['span', { class: 'shop-chip' }, [teamOnly(item.description)]]);
   // A tag whose chat text is its name already shows the name: the plain name is then kept for screen readers only.
   const same = item.text && item.text.replace(/^\s*\[|\]\s*$/g, '').trim().toLowerCase() === item.name.toLowerCase();
   const name = ['div', { class: 'shop-name' }, [look, ['b', same ? { class: 'sr-only' } : {}, [item.name]], ...tags.flatMap((t) => [' ', t])].filter(Boolean)];
-  const what = item.description ? [name, ['p', { class: 'shop-desc' }, [item.description]]] : [name];
+  const what = [name, item.description && !credited ? ['p', { class: 'shop-desc' }, [item.description]] : null, pic ? credit(pic) : null].filter(Boolean);
   return ['tr', {}, [
     ['td', { class: 'shop-item' }, what],
     // On a phone the time column folds away and the same estimate shows under the price (style.css shows one or the other).
@@ -116,41 +170,72 @@ function itemRow(item, rate, currency, cat) {
   ]];
 }
 
-/** The whole list: one collapsed section per category, its count and price range in the summary line. */
-export function shopTree(model) {
+/** The order the game's shop menu lists skin folders in (the CSS Server Manager, 2026-12-14); a group not named here comes after. */
+export const GROUP_ORDER = ['Marvel', 'DC', 'Oddballs', 'Cartoons', 'Prison and cops'];
+
+/** Items split by their server group, in menu order; null when the category has no groups (or only one). */
+export function groupsOf(items) {
+  const names = [...new Set(items.map((i) => i.group).filter(Boolean))];
+  if (names.length < 2 || items.some((i) => !i.group)) return null;
+  const rank = (g) => (GROUP_ORDER.includes(g) ? GROUP_ORDER.indexOf(g) : GROUP_ORDER.length + names.indexOf(g));
+  return names.sort((a, b) => rank(a) - rank(b)).map((g) => ({ name: g, items: items.filter((i) => i.group === g) }));
+}
+
+/** "31 items, 900 to 3,600 Smokes": the count and price range for a summary line (items are cheapest first). */
+function meta(items, currency) {
+  const lo = items[0].price;
+  const hi = items[items.length - 1].price;
+  const range = lo === hi ? (lo ? `${n(lo)} ${currency}` : 'Free') : `${lo ? n(lo) : 'Free'} to ${n(hi)} ${currency}`;
+  return `${items.length} item${items.length === 1 ? '' : 's'}, ${range}`;
+}
+
+/** The whole list: one collapsed section per category, its count and price range in the summary line. A category whose items
+    carry the server's groups (skins) folds each group on its own, so opening it never shows all 31 pictures at once.
+    pics = pictures(credits). */
+export function shopTree(model, pics = {}) {
   const { rate, currency } = model;
+  const table = (items, key) => ['table', {}, [
+    ['thead', {}, [['tr', {}, [['th', { scope: 'col' }, ['Item']], ['th', { scope: 'col', class: 'num' }, [currency]], ['th', { scope: 'col', class: 'num time' }, ['Time to earn']]]]]],
+    ['tbody', {}, items.map((i) => itemRow(i, rate, currency, key, pics[i.id]))],
+  ]];
   return model.categories.map((c) => {
-    const lo = c.items[0].price;
-    const hi = c.items[c.items.length - 1].price;
-    const range = lo === hi ? (lo ? `${n(lo)} ${currency}` : 'Free') : `${lo ? n(lo) : 'Free'} to ${n(hi)} ${currency}`;
+    const groups = groupsOf(c.items);
+    const body = groups
+      ? groups.map((g) => ['details', { class: 'shop-sub', 'data-group': g.name }, [
+        ['summary', {}, [['span', { class: 'shop-sub-name' }, [g.name]], ['span', { class: 'shop-cat-meta' }, [meta(g.items, currency)]]]],
+        table(g.items, c.key),
+      ]])
+      : [table(c.items, c.key)];
     return ['details', { class: 'shop-cat', 'data-cat': c.key }, [
-      ['summary', {}, [['span', { class: 'shop-cat-name' }, [c.name]], ['span', { class: 'shop-cat-meta' }, [`${c.items.length} item${c.items.length === 1 ? '' : 's'}, ${range}`]]]],
-      ['table', {}, [
-        ['thead', {}, [['tr', {}, [['th', { scope: 'col' }, ['Item']], ['th', { scope: 'col', class: 'num' }, [currency]], ['th', { scope: 'col', class: 'num time' }, ['Time to earn']]]]]],
-        ['tbody', {}, c.items.map((i) => itemRow(i, rate, currency, c.key))],
-      ]],
+      ['summary', {}, [['span', { class: 'shop-cat-name' }, [c.name]], ['span', { class: 'shop-cat-meta' }, [meta(c.items, currency)]]]],
+      ...body,
     ]];
   });
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const VOID = new Set(['img', 'br']);
 
 /** The tree as HTML text, everything escaped (for tools/shop.mjs). */
 export function toHTML(node) {
   if (Array.isArray(node) && typeof node[0] === 'string') {
     const [tag, attrs, kids] = node;
     const a = Object.entries(attrs).map(([k, v]) => ` ${k}="${esc(v)}"`).join('');
-    return `<${tag}${a}>${kids.map(toHTML).join('')}</${tag}>`;
+    return VOID.has(tag) ? `<${tag}${a}>` : `<${tag}${a}>${kids.map(toHTML).join('')}</${tag}>`;
   }
   if (Array.isArray(node)) return node.map(toHTML).join('\n');
   return esc(node);
 }
 
-/** The tree as DOM nodes, text only (for js/app.js). */
-export function toDOM(node, doc = document) {
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/** The tree as DOM nodes, text only (for js/app.js). A drawing (svg) and everything in it is made in the SVG namespace. */
+export function toDOM(node, doc = document, ns = null) {
   if (typeof node === 'string') return doc.createTextNode(node);
   const [tag, attrs, kids] = node;
-  const el = doc.createElement(tag);
+  if (tag === 'noscript') return doc.createTextNode(''); // only for pages without JavaScript; this code is running
+  const inSvg = ns || (tag === 'svg' ? SVG_NS : null);
+  const el = inSvg ? doc.createElementNS(inSvg, tag) : doc.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'style') {
       for (const rule of v.split(';')) {
@@ -161,7 +246,7 @@ export function toDOM(node, doc = document) {
       el.setAttribute(k, v);
     }
   }
-  for (const kid of kids) el.append(toDOM(kid, doc));
+  for (const kid of kids) el.append(toDOM(kid, doc, inSvg));
   return el;
 }
 

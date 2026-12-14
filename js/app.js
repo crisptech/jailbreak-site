@@ -1,7 +1,7 @@
 // Copy buttons, the kill feed, the live status, the player panel, the scoreboard and the live shop list. Everything else on the page works without this file.
 import { ago, board, BOARDS, duration, formatNumber, freshness, hasPanelData, lastSeen, mapFile, mapName, onlinePlayers, realKills, serverDetails, source, wins } from './stats.js';
 import { makeFeed, weaponIcon, WEAPONS } from './feed.js';
-import { chatLine, earnText, HALO, isDark, shopModel, shopTree, toDOM } from './shop.js';
+import { chatLine, earnText, HALO, isDark, PICTURES, pictures, shopModel, shopTree, toDOM } from './shop.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -120,6 +120,11 @@ const show = (when, on) => {
   for (const el of document.querySelectorAll(`[data-when="${when}"]`)) el.hidden = !on;
 };
 
+// The item pictures' credits: a picture shows only with its credit, so without this file the live list has no pictures.
+const credits = fetch(`${PICTURES}credits.json`)
+  .then((res) => (res.ok ? res.json() : {}))
+  .catch(() => ({}));
+
 async function live() {
   const src = source(location);
   let stats;
@@ -138,7 +143,7 @@ async function live() {
     for (const f of ['map_started', 'started']) if (stats.server?.[f]) stats.server[f] = move(stats.server[f]);
   }
   // Prices do not go stale like a player count: the shop list comes from any readable file, old or not.
-  shop(stats, src.sample);
+  shop(stats, src.sample, await credits);
   const fresh = freshness(stats);
   if (!fresh.ok) {
     // The page already says "Status unavailable"; add when the last numbers came in, if there were any.
@@ -172,21 +177,21 @@ async function live() {
 }
 
 // The shop: the live list replaces the one baked into the page (tools/shop.mjs). No shop block, and the baked one stays.
-function shop(stats, sample) {
+function shop(stats, sample, credits) {
   const model = shopModel(stats);
   const box = document.querySelector('.shop');
   const old = box?.querySelector('.shop-list, .shop-off');
   if (!model || !old) return;
-  const open = new Set([...box.querySelectorAll('.shop-cat[open]')].map((d) => d.dataset.cat));
+  // What is open stays open when the live list replaces the baked one: categories by key, groups as "key/group".
+  const key = (d) => d.dataset.cat ?? `${d.parentElement.closest('.shop-cat')?.dataset.cat}/${d.dataset.group}`;
+  const open = new Set([...box.querySelectorAll('.shop-cat[open], .shop-sub[open]')].map(key));
   const list = document.createElement('div');
   list.className = 'shop-list';
   list.dataset.items = String(model.items);
-  for (const node of shopTree(model)) {
-    const el = toDOM(node);
-    el.open = open.has(el.dataset.cat);
-    list.append(el);
-  }
+  for (const node of shopTree(model, pictures(credits))) list.append(toDOM(node));
+  for (const d of list.querySelectorAll('.shop-cat, .shop-sub')) d.open = open.has(key(d));
   old.replaceWith(list);
+  showPictures(list);
   set('shop-rate', model.rate.toLocaleString('en-US'));
   const earn = earnText(model.earn);
   if (earn) set('shop-earn', earn);
@@ -194,6 +199,22 @@ function shop(stats, sample) {
   show('shop-sample', sample);
   tryOn(model);
 }
+
+// Item pictures load when everything around them is open (shop.js leaves them in data-src), for the live list and the baked one.
+const shown = (el) => {
+  for (let d = el.closest('details'); d; d = d.parentElement?.closest('details')) if (!d.open) return false;
+  return true;
+};
+function showPictures(root) {
+  for (const img of root.querySelectorAll('img[data-src]')) {
+    if (!shown(img)) continue;
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  }
+}
+document.querySelector('.shop')?.addEventListener('toggle', (e) => {
+  if (e.target.matches?.('details') && e.target.open) showPictures(e.target);
+}, true);
 
 // Try it on: pick a tag and a name colour, see three chat messages the way the game would draw them.
 const LINES = ['warden can we play soccer', 'nice laser', 'gg'];

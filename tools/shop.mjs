@@ -3,9 +3,9 @@
 //   node tools/shop.mjs                 reads the live stats.json (STATS_URL)
 //   node tools/shop.mjs path/to/x.json  reads a file instead
 // Running it twice with the same data changes nothing.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { earnText, shopModel, shopTree, toHTML } from '../js/shop.js';
+import { earnText, pictures, shopModel, shopTree, toHTML } from '../js/shop.js';
 import { STATS_URL } from '../js/stats.js';
 
 const OFF = '<p class="shop-off">The price list comes from the server and is not available right now. Type <kbd>!shop</kbd> in game to see it.</p>';
@@ -16,8 +16,9 @@ export function asOf(iso) {
   return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 }
 
-/** The page with the list (or the "not available" line) between the markers, the rate and the earning line filled in. */
-export function bake(html, stats) {
+/** The page with the list (or the "not available" line) between the markers, the rate and the earning line filled in.
+    credits = shop/items/credits.json: the items it names get their picture and credit line. */
+export function bake(html, stats, credits = {}) {
   const start = html.indexOf('<!-- SHOP START');
   const end = html.indexOf('<!-- SHOP END -->');
   if (start < 0 || end < start) throw new Error('index.html has no SHOP START / SHOP END markers');
@@ -29,7 +30,7 @@ export function bake(html, stats) {
     body = [
       `<div class="shop-list" data-items="${model.items}">`,
       day ? `<p class="shop-asof">Prices as of ${day}.</p>` : '',
-      toHTML(shopTree(model)),
+      toHTML(shopTree(model, pictures(credits))),
       '</div>',
     ].filter(Boolean).join('\n');
   }
@@ -48,9 +49,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const stats = arg ? JSON.parse(readFileSync(arg, 'utf8')) : await (await fetch(STATS_URL, { cache: 'no-store' })).json();
   const page = new URL('../index.html', import.meta.url);
   const before = readFileSync(page, 'utf8');
-  const after = bake(before, stats);
+  const creditsFile = new URL('../shop/items/credits.json', import.meta.url);
+  const credits = existsSync(creditsFile) ? JSON.parse(readFileSync(creditsFile, 'utf8')) : {};
+  const after = bake(before, stats, credits);
   writeFileSync(page, after);
   const model = shopModel(stats);
-  console.log(model ? `Shop: ${model.items} items in ${model.categories.length} categories, prices as of ${asOf(stats.updated)}.` : 'No shop in that file: the page says the list is not available.');
+  console.log(model ? `Shop: ${model.items} items in ${model.categories.length} categories, ${Object.keys(pictures(credits)).length} pictures, prices as of ${asOf(stats.updated)}.` : 'No shop in that file: the page says the list is not available.');
   console.log(after === before ? 'index.html unchanged.' : 'index.html updated.');
 }

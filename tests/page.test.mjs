@@ -44,7 +44,7 @@ test('joining: one Discord invite, a real game address in every place', () => {
   assert.equal(html.match(/40\.160\.250\.242:27015/g).length, 2, 'one address, two copies: Play now and the console command');
   assert.doesNotMatch(html, /203\.0\.113\.|\[(MAIN|BACKUP) ADDRESS\]/, 'no placeholder addresses');
   assert.doesNotMatch(html, /ply\.gg|147\.185\.221\.218|addr-backup/, 'the old playit addresses are gone');
-  assert.doesNotMatch(html, /(192\.168|10\.\d+\.\d+|172\.(1[6-9]|2\d|3[01]))\.\d+/, 'no home LAN address');
+  assert.doesNotMatch(html, /\b(192\.168|10\.\d+\.\d+|172\.(1[6-9]|2\d|3[01]))\.\d+/, 'no home LAN address');
   assert.doesNotMatch(html, /mcgraw-unrigged|:42600/, 'the map-download tunnel never appears on the page');
 });
 
@@ -59,7 +59,9 @@ test('rules: six sections in one swappable block', () => {
 });
 
 test('works without JavaScript: the live parts say "Status unavailable" until data arrives', () => {
-  assert.match(html, /about 52 MB\) download once: about 90 seconds/, 'first join: measured one-time content download (90.1 s, 381 files)');
+  assert.match(html, /about 63 MB, 629 files\) download once: about 2\.5 minutes/, 'first join: measured one-time download (154.7 s, 629 files, 63.3 MB, 2026-12-14)');
+  assert.match(html, /the biggest, 41 MB, took 3 seconds/, 'biggest map: jb_italia_final, 2.6 and 2.7 s (2026-12-14)');
+  assert.doesNotMatch(html, /up to 10 maps|replaces your head/, 'old map vote count; the hat head swap is switched off');
   assert.match(html, /<div class="tryon" hidden>/, 'Try it on needs JavaScript, so it starts hidden');
   assert.doesNotMatch(html, /class="tryon-chat"[^>]*aria-live/, 'the preview box is not read out on every key typed');
   assert.match(html, /<p class="sr-only" id="try-said" aria-live="polite"><\/p>/, 'one short announcement instead');
@@ -71,7 +73,7 @@ test('works without JavaScript: the live parts say "Status unavailable" until da
 test('nothing loads from another site, and no personal or old names', () => {
   const loads = [...html.matchAll(/\s(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
   const offsite = loads.filter((u) => /^(https?:)?\/\//.test(u));
-  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$|gamebanana\.com\/mods\/\d+$)/;
+  const allowed = /^https:\/\/(discord\.gg\/|crisptech\.dev$|github\.com\/crisptech$|gamebanana\.com\/mods\/\d+$|steamcommunity\.com\/sharedfiles\/filedetails\/\?id=\d+$)/; // credit links, not loads
   assert.deepEqual(offsite.filter((u) => !allowed.test(u)), []);
   assert.doesNotMatch(read('style.css'), /url\((?!'assets\/|"data:|data:)/, 'CSS loads only our own files');
   assert.doesNotMatch(html + read('style.css') + read('js/app.js'), /Pure Tech|puretech/i);

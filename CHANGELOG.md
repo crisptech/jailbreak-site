@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 (2026-12-14)
+
+- New: the shop shows a small drawing of every effect: trails, tracers (bullet, plasma bolt, lightning, double helix, railgun, dragon's breath), paintball splats, gun tints, colour grenades, death effects and unusual effects. They show colour and shape; the page says that in game they glow and move.
+- New: Hats and Unusual effects are in the shop list (168 items in 13 categories).
+- New: every knife, skin, hat and object grenade has a picture, rendered from the server's own model files, with the model's maker (and the game studio, for models taken from games) named and linked under it. Pictures load only when you open their category. Skins are split into the game menu's folders (Marvel, DC, Oddballs, Cartoons, Prison and cops), each opened on its own, and on phones the name and credit sit beside a smaller picture. Team-only skins say "T only" or "CT only".
+- New: a Chat commands list under the features (!shop, !inv, !smokes, !level, !top, !coinflip, !player, !hud, !w, !laser, !rtv, !nominate, !stats, !report), and the shop text names !trail, !bhop and !effects and links to the list.
+- New: the Info panel is listed as feature 9 (speed, Smokes, level, warden, who is alive, time left; !hud hides it).
+- New: "US, 100 tick" under the logo.
+- Changed: download times measured again on 14 December. The biggest map, 41 MB, took 3 seconds (was 5). The first join now downloads about 63 MB in 629 files, including hats and effects: about 2.5 minutes (was 52 MB, about 90 seconds).
+- Changed: map vote says 9 maps or 15 more minutes, with !rtv and !nominate; last guard says it needs at least 2 guards and 2 prisoners; the warden laser says lines fade after 4 seconds unless Keep drawings is on.
+- Fixed: a check that the page never shows a home network address could not fail (a stray control character in its pattern).
+
 ## 0.4.1 (2026-12-13)
 
 - New: the Join the server window says how long the one-time download of knives, skins, gun tints and trails takes the first time you join (about 52 MB, about 90 seconds in our test).

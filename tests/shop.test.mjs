@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { chatLine, colorize, earnText, hueHex, isDark, LEVEL_COLOR, letterColors, nameFlows, PLAIN_TAG, playtime, shiftFor, shopModel, shopTree, tagText, TEAM_COLOR, toHTML } from '../js/shop.js';
+import { fxPreview } from '../js/fx.js';
+import { GROUP_ORDER, groupsOf, pictures, teamOnly } from '../js/shop.js';
+import { readdirSync } from 'node:fs';
+import { chatLine, colorize, earnText, hueHex, isDark, LEVEL_COLOR, letterColors, nameFlows, PLAIN_TAG, playtime, shiftFor, shopModel, shopTree, tagText, TEAM_COLOR, toDOM, toHTML } from '../js/shop.js';
 import { asOf, bake } from '../tools/shop.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -10,8 +13,8 @@ const html = readFileSync(new URL('index.html', root), 'utf8');
 
 test('shopModel keeps the server order, drops bad rows and empty categories, cheapest first', () => {
   const m = shopModel(sample);
-  assert.equal(m.categories.length, 11, 'the made-up "Rows that must be dropped" category has no valid item');
-  assert.deepEqual(m.categories.map((c) => c.key), ['tag', 'color', 'bhop', 'knife', 'skin', 'trail', 'tracer', 'death', 'paint', 'gun', 'grenade']);
+  const real = sample.shop.categories.filter((c) => c.key !== 'bad').map((c) => c.key);
+  assert.deepEqual(m.categories.map((c) => c.key), real, 'server order; the made-up "Rows that must be dropped" category has no valid item');
   const valid = sample.shop.categories.filter((c) => c.key !== 'bad').reduce((n, c) => n + c.items.length, 0);
   assert.equal(m.items, valid, 'every valid item, none lost');
   for (const c of m.categories) for (let i = 1; i < c.items.length; i++) assert.ok(c.items[i - 1].price <= c.items[i].price, `${c.key} sorted`);
@@ -173,4 +176,130 @@ test('bake writes the list between the markers, the same twice, and says "not av
   assert.doesNotMatch(none, /class="shop-list"/);
   assert.equal(asOf('2026-12-13T04:33:39Z'), '13 December 2026');
   assert.throws(() => bake('<p>no markers</p>', sample));
+});
+
+test('effects get a drawing; models, bunny hop and unknown looks do not', () => {
+  const m = shopModel(sample);
+  const cat = (k) => m.categories.find((c) => c.key === k);
+  for (const k of ['trail', 'tracer', 'paint', 'gun', 'death', 'unusual']) {
+    for (const it of cat(k).items) assert.equal(fxPreview(it, k)?.[0], 'svg', `${k}: ${it.name}`);
+  }
+  const nades = cat('grenade').items;
+  assert.deepEqual(nades.filter((it) => fxPreview(it, 'grenade')).map((it) => it.id).sort(), ['nade_hula', 'nade_inferno', 'nade_party', 'nade_plasma', 'nade_toxic', 'nade_void']);
+  for (const k of ['knife', 'skin', 'hat', 'bhop']) for (const it of cat(k).items) assert.equal(fxPreview(it, k), null, `${k}: ${it.name} waits for a picture`);
+  assert.equal(fxPreview({ id: 'paint_x', colors: [], special: '', look: { paint: 'mauve' } }, 'paint'), null, 'an unknown look draws nothing');
+});
+
+test('drawings follow the look keys: tracer styles, two helix colours, nova = three rings', () => {
+  const html = (it, k) => toHTML(fxPreview(it, k));
+  const t = (id, look = {}) => ({ id, colors: ['00E5FF', 'FF40F0'], special: '', look });
+  assert.match(html(t('tracer_helix', { style: 'helix' }), 'tracer'), /stroke="#00E5FF"[\s\S]*stroke="#FF40F0"/);
+  assert.equal((html({ ...t('x', { style: 'lightning' }), colors: ['9CC8FF'] }, 'tracer').match(/<polyline/g) || []).length, 2);
+  assert.match(html({ ...t('x', { style: 'rail' }), colors: ['40A0FF'] }, 'tracer'), /<ellipse/);
+  assert.match(html({ ...t('x'), colors: ['3080FF'] }, 'tracer'), /<circle[^>]*r="3"/, 'no style = the default bullet');
+  const nova = html({ id: 'nade_plasma', colors: ['00E5FF'], special: '', look: { boom: 'nova' } }, 'grenade');
+  assert.equal((nova.match(/<ellipse/g) || []).length, 3);
+  assert.equal((html({ id: 'nade_void', colors: ['8A2BE2'], special: '', look: { boom: 'ring' } }, 'grenade').match(/<ellipse/g) || []).length, 1);
+  assert.equal(fxPreview({ id: 'nade_melon', colors: [], special: '', look: {} }, 'grenade'), null, 'an object grenade (no boom) waits for its picture');
+  assert.equal(fxPreview({ id: 'death_x', colors: [], special: '', look: {} }, 'death'), null, 'no look key, no guess');
+});
+
+test('shopModel keeps only short look words, never markup', () => {
+  const m = shopModel({ shop: { categories: [{ key: 'tracer', name: 'Tracers', items: [
+    { id: 'a', name: 'A', price: 1, colors: ['FF0000'], style: 'helix' },
+    { id: 'b', name: 'B', price: 2, colors: ['FF0000'], style: '<script>x</script>' },
+  ] }] } });
+  assert.deepEqual(m.categories[0].items.map((i) => i.look), [{ style: 'helix' }, {}]);
+});
+
+test('toDOM makes a drawing in the SVG namespace and plain markup in HTML', () => {
+  const made = [];
+  const node = (name) => ({ name, kids: [], attrs: {}, style: { setProperty() {} }, setAttribute(k, v) { this.attrs[k] = v; }, append(k) { this.kids.push(k); } });
+  const doc = {
+    createElement: (t) => (made.push(['html', t]), node(t)),
+    createElementNS: (ns, t) => (made.push([ns.endsWith('svg') ? 'svg' : ns, t]), node(t)),
+    createTextNode: (s) => ({ text: s }),
+  };
+  toDOM(['span', {}, [['svg', { viewBox: '0 0 80 32' }, [['circle', { r: '1' }, []]]]]], doc);
+  assert.deepEqual(made, [['html', 'span'], ['svg', 'svg'], ['svg', 'circle']]);
+});
+
+const creditsFile = JSON.parse(readFileSync(new URL('shop/items/credits.json', root), 'utf8'));
+
+test('every model item has a picture, every picture has a credit, nothing extra', () => {
+  const files = readdirSync(new URL('shop/items/', root)).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)).sort();
+  assert.deepEqual(Object.keys(pictures(creditsFile)).sort(), files, 'one credit per picture');
+  const m = shopModel(sample);
+  const models = m.categories.filter((c) => ['knife', 'skin', 'hat', 'grenade'].includes(c.key))
+    .flatMap((c) => c.items).filter((i) => i.look.model || ['knife', 'skin'].some((k) => i.id.startsWith(`${k}_`)));
+  assert.deepEqual(models.map((i) => i.id).filter((id) => !files.includes(id)), [], 'no model item without a picture');
+});
+
+test('credits: https GameBanana or Workshop links only, no author no picture, markup stays text', () => {
+  const p = pictures({
+    good: { title: 'Bowie', author: 'A', url: 'https://gamebanana.com/mods/1' },
+    js: { title: 'X', author: 'B', url: 'javascript:alert(1)' },
+    other: { title: 'Y', author: 'C', url: 'https://example.com/x' },
+    noauthor: { title: 'Z' },
+    'bad id!': { author: 'D' },
+    prop: { author: 'Valve' },
+  });
+  assert.deepEqual(Object.keys(p), ['good', 'js', 'other', 'prop']);
+  assert.equal(p.js.url, '');
+  assert.equal(p.other.url, '');
+  const row = (id, pic, extra = {}) => toHTML(shopTree({ rate: 100, currency: 'Smokes', categories: [{ key: 'knife', name: 'Knives', items: [{ id, name: 'Item', price: 1, tier: '', limited: 0, description: '', text: '', colors: [], special: '', moving: false, frames: [], look: {}, ...extra }] }] }, pic));
+  const good = row('good', p);
+  assert.match(good, /<img class="shop-pic" data-src="shop\/items\/good\.webp" width="120" height="90" decoding="async" alt="">/, 'loads when its category opens');
+  assert.match(good, /<noscript><img class="shop-pic" src="shop\/items\/good\.webp" width="120" height="90" loading="lazy" alt=""><\/noscript>/, 'without JavaScript');
+  assert.doesNotMatch(good.replace(/<noscript>[\s\S]*?<\/noscript>/g, ''), /\ssrc=/, 'nothing loads with the page');
+  assert.doesNotMatch(good, /<\/img>/, 'img is a void element');
+  assert.match(good, /Model: <a href="https:\/\/gamebanana\.com\/mods\/1" rel="noopener">Bowie<\/a> by A\./);
+  assert.doesNotMatch(row('js', p), /href/);
+  assert.match(row('prop', p), /Model: Valve, from the game\./);
+  assert.doesNotMatch(row('missing', p), /<img/, 'no credit, no picture');
+  const evil = pictures({ x: { title: '<b>t</b>', author: '<i>a</i>', url: 'https://gamebanana.com/mods/1' } });
+  assert.match(row('x', evil), /&lt;b&gt;t&lt;\/b&gt;<\/a> by &lt;i&gt;a&lt;\/i&gt;/);
+});
+
+test('the real credits name the studio for every game rip', () => {
+  const rips = ['skin_deadpool', 'skin_thor', 'skin_joker', 'skin_catwoman', 'skin_harley', 'skin_titan_joker', 'skin_batman'];
+  for (const id of rips) assert.ok(creditsFile[id].studio && creditsFile[id].also.includes(creditsFile[id].studio.split(' ')[0]), id);
+});
+
+test('a server credit in the description gives way to the credit line; its team limit becomes a chip', () => {
+  assert.equal(teamOnly('Model by vad36 (gamebanana.com/mods/220255), T team'), 'T only');
+  assert.equal(teamOnly('Model by Kodua (gamebanana.com/mods/323314), CT team'), 'CT only');
+  assert.equal(teamOnly('Model by natko (gamebanana.com/mods/218777), any team'), '');
+  const out = toHTML(shopTree(shopModel(sample), pictures(creditsFile)));
+  assert.doesNotMatch(out, /shop-desc">[^<]*gamebanana\.com\/mods/, 'no credit said twice');
+  assert.doesNotMatch(out, /shop-desc">[^<]*Steam Workshop \d/);
+  assert.ok((out.match(/>T only</g) || []).length >= 1 && (out.match(/>CT only</g) || []).length >= 1);
+  assert.match(out, /shop-desc">You see it too, from the inside|shop-desc">Got milk\?/, 'other descriptions stay');
+});
+
+test('skins fold into the server groups, in menu order; other categories stay one table', () => {
+  const m = shopModel(sample);
+  const skin = m.categories.find((c) => c.key === 'skin');
+  const groups = groupsOf(skin.items);
+  assert.deepEqual(groups.map((g) => g.name), GROUP_ORDER, 'Marvel, DC, Oddballs, Cartoons, Prison and cops');
+  assert.equal(groups.reduce((a, g) => a + g.items.length, 0), skin.items.length, 'every skin lands in exactly one group');
+  for (const g of groups) assert.deepEqual(g.items.map((i) => i.price), [...g.items.map((i) => i.price)].sort((a, b) => a - b), `${g.name} stays cheapest first`);
+  const out = toHTML(shopTree(m));
+  const skinHtml = out.slice(out.indexOf('data-cat="skin"'), out.indexOf('data-cat="', out.indexOf('data-cat="skin"') + 10));
+  assert.equal((skinHtml.match(/class="shop-sub"/g) || []).length, 5, 'five folded groups inside Skins');
+  assert.equal((skinHtml.match(/<table>/g) || []).length, 5, 'one table per group, none for the whole category');
+  assert.doesNotMatch(skinHtml, /shop-sub"[^>]*open/, 'groups start closed');
+  const knife = out.slice(out.indexOf('data-cat="knife"'), out.indexOf('data-cat="', out.indexOf('data-cat="knife"') + 10));
+  assert.doesNotMatch(knife, /shop-sub/, 'no groups sent: one table');
+  assert.equal(groupsOf([{ group: 'A' }, { group: '' }]), null, 'an item without a group keeps the category whole');
+  assert.equal(groupsOf([{ group: 'A' }, { group: 'A' }]), null, 'one group is no split');
+  assert.deepEqual(groupsOf([{ group: 'Zed' }, { group: 'DC' }]).map((g) => g.name), ['DC', 'Zed'], 'an unknown group comes after the known ones');
+});
+
+test('the shop text points to the commands list instead of repeating it', () => {
+  const shopText = html.slice(html.indexOf('id="shop"'), html.indexOf('SHOP START'));
+  assert.doesNotMatch(shopText, /!level|!top|!coinflip/);
+  assert.match(shopText, /href="#commands"/);
+  assert.match(html, /id="commands"/);
+  assert.match(html, /<kbd>!coinflip <var>amount<\/var> <var>player<\/var><\/kbd>/);
 });

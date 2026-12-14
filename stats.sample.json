@@ -1724,113 +1724,111 @@
         "items": [
           {
             "id": "skin_jail_prisoner_p2",
-            "name": "Jail Prisoner | Gray",
+            "name": "Gray Jumpsuit",
             "tier": "Shot Caller",
             "price": 900,
             "hours": 9.0,
             "limited": 0,
             "description": "Model by DottierZaik (gamebanana.com/mods/362223), T team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Prison and cops"
           },
           {
             "id": "skin_jail_prisoner_pc",
-            "name": "Jail Prisoner | Khaki",
+            "name": "Khaki Jumpsuit",
             "tier": "Shot Caller",
             "price": 900,
             "hours": 9.0,
             "limited": 0,
             "description": "Model by DottierZaik (gamebanana.com/mods/362223), T team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Prison and cops"
           },
           {
             "id": "skin_jail_prisoner_p",
-            "name": "Jail Prisoner | Orange",
+            "name": "Orange Jumpsuit",
             "tier": "Shot Caller",
             "price": 900,
             "hours": 9.0,
             "limited": 0,
             "description": "Model by DottierZaik (gamebanana.com/mods/362223), T team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Prison and cops"
           },
           {
             "id": "skin_dekalb_prisoner",
-            "name": "Dekalb Prisoner",
+            "name": "County Inmate",
             "tier": "Shot Caller",
             "price": 1200,
             "hours": 12.0,
             "limited": 0,
             "description": "Model by Natalya (gamebanana.com/mods/220348), T team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Prison and cops"
           },
           {
             "id": "skin_pursuit_cop",
-            "name": "Pursuit Cop",
+            "name": "Highway Patrol",
             "tier": "Shot Caller",
             "price": 1200,
             "hours": 12.0,
             "limited": 0,
             "description": "Model by Kodua (gamebanana.com/mods/323314), CT team",
             "colors": [],
-            "special": ""
-          },
-          {
-            "id": "skin_funny_rat",
-            "name": "Funny Rat",
-            "tier": "Shot Caller",
-            "price": 1500,
-            "hours": 15.0,
-            "limited": 0,
-            "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
-            "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Prison and cops"
           },
           {
             "id": "skin_metro_cop",
-            "name": "Metro Cop",
+            "name": "Civil Protection",
             "tier": "Shot Caller",
             "price": 1500,
             "hours": 15.0,
             "limited": 0,
             "description": "Model by ElysiumLeoSK (gamebanana.com/mods/220197), CT team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Prison and cops"
           },
           {
-            "id": "skin_crocodile_gena",
-            "name": "Crocodile Gena",
+            "id": "skin_funny_rat",
+            "name": "Sewer Rat",
             "tier": "Shot Caller",
-            "price": 1800,
-            "hours": 18.0,
+            "price": 1500,
+            "hours": 15.0,
             "limited": 0,
-            "description": "Model uploaded by natko (gamebanana.com/mods/220252), any team",
+            "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_funny_frog",
-            "name": "Funny Frog",
+            "name": "Froggy",
             "tier": "Shot Caller",
             "price": 1800,
             "hours": 18.0,
             "limited": 0,
             "description": "Model by debugempty, ported by ransmi (gamebanana.com/mods/597330), CT team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
-            "id": "skin_funny_frog_red",
-            "name": "Funny Frog (red)",
+            "id": "skin_crocodile_gena",
+            "name": "Gena the Crocodile",
             "tier": "Shot Caller",
             "price": 1800,
             "hours": 18.0,
             "limited": 0,
-            "description": "Model by debugempty, ported by ransmi (gamebanana.com/mods/597330), T team",
+            "description": "Model uploaded by natko (gamebanana.com/mods/220252), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_otis_cow",
@@ -1841,7 +1839,20 @@
             "limited": 0,
             "description": "Model by krix-hvter (gamebanana.com/mods/564066), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
+          },
+          {
+            "id": "skin_funny_frog_red",
+            "name": "Red Froggy",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Model by debugempty, ported by ransmi (gamebanana.com/mods/597330), T team",
+            "colors": [],
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_bender",
@@ -1852,40 +1863,32 @@
             "limited": 0,
             "description": "Model by vad36 (gamebanana.com/mods/220256), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Cartoons"
           },
           {
             "id": "skin_funny_rat_clown",
-            "name": "Funny Rat (clown)",
+            "name": "Clown Rat",
             "tier": "Shot Caller",
             "price": 2100,
             "hours": 21.0,
             "limited": 0,
             "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_funny_rat_cowboy",
-            "name": "Funny Rat (cowboy)",
+            "name": "Cowboy Rat",
             "tier": "Shot Caller",
             "price": 2100,
             "hours": 21.0,
             "limited": 0,
             "description": "Model ported by nwrz0p (gamebanana.com/mods/565493), any team",
             "colors": [],
-            "special": ""
-          },
-          {
-            "id": "skin_baggy_skeleton",
-            "name": "Baggy Jeans Skeleton",
-            "tier": "Kingpin",
-            "price": 2400,
-            "hours": 24.0,
-            "limited": 0,
-            "description": "Model by Gruchk, ported by nwrz0p (gamebanana.com/mods/564728), any team",
-            "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_bart",
@@ -1896,7 +1899,8 @@
             "limited": 0,
             "description": "Model by TechKnow (gamebanana.com/mods/395806), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Cartoons"
           },
           {
             "id": "skin_homer",
@@ -1907,7 +1911,20 @@
             "limited": 0,
             "description": "Model by S-Low (gamebanana.com/mods/395806), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Cartoons"
+          },
+          {
+            "id": "skin_baggy_skeleton",
+            "name": "Skater Skeleton",
+            "tier": "Kingpin",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Model by Gruchk, ported by nwrz0p (gamebanana.com/mods/564728), any team",
+            "colors": [],
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_big_bunny",
@@ -1918,29 +1935,44 @@
             "limited": 0,
             "description": "Model by Snah (gamebanana.com/mods/220260), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_tf2_skeleton_blue",
-            "name": "TF2 Skeleton (blue)",
+            "name": "Blue Bonehead",
             "tier": "Kingpin",
             "price": 2700,
             "hours": 27.0,
             "limited": 0,
             "description": "Model by vad36 (gamebanana.com/mods/220255), CT team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
           },
           {
             "id": "skin_tf2_skeleton_red",
-            "name": "TF2 Skeleton (red)",
+            "name": "Red Bonehead",
             "tier": "Kingpin",
             "price": 2700,
             "hours": 27.0,
             "limited": 0,
             "description": "Model by vad36 (gamebanana.com/mods/220255), T team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
+          },
+          {
+            "id": "skin_deadpool",
+            "name": "Deadpool",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "Model by natko (gamebanana.com/mods/218777), any team",
+            "colors": [],
+            "special": "",
+            "group": "Marvel"
           },
           {
             "id": "skin_ronald_mcdonald",
@@ -1951,7 +1983,116 @@
             "limited": 0,
             "description": "Model by Knifelemon (gamebanana.com/mods/220306), any team",
             "colors": [],
-            "special": ""
+            "special": "",
+            "group": "Oddballs"
+          },
+          {
+            "id": "skin_catwoman",
+            "name": "Catwoman",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Model by vad36 (gamebanana.com/mods/218754), any team",
+            "colors": [],
+            "special": "",
+            "group": "DC"
+          },
+          {
+            "id": "skin_deadpool_pm",
+            "name": "Deadpool (classic)",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Port by nereo (gamebanana.com/mods/654321), any team",
+            "colors": [],
+            "special": "",
+            "group": "Marvel"
+          },
+          {
+            "id": "skin_joker",
+            "name": "The Joker",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Arkham City model, Garry's Mod port by True (Steam Workshop 467140020), ported to CS:S, any team",
+            "colors": [],
+            "special": "",
+            "group": "DC"
+          },
+          {
+            "id": "skin_captain_america",
+            "name": "Captain America",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "Model by vad36 (gamebanana.com/mods/220315), any team",
+            "colors": [],
+            "special": "",
+            "group": "Marvel"
+          },
+          {
+            "id": "skin_harley",
+            "name": "Harley Quinn",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "Arkham Asylum model by s-low (gamebanana.com/mods/218760), any team",
+            "colors": [],
+            "special": "",
+            "group": "DC"
+          },
+          {
+            "id": "skin_thor",
+            "name": "Thor",
+            "tier": "Lifer",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Marvel Rivals model, Garry's Mod port by Majka (Steam Workshop 3439027764), ported to CS:S, any team",
+            "colors": [],
+            "special": "",
+            "group": "Marvel"
+          },
+          {
+            "id": "skin_titan_joker",
+            "name": "Titan Joker",
+            "tier": "Lifer",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Arkham Asylum model by Kodua (gamebanana.com/mods/313872), any team",
+            "colors": [],
+            "special": "",
+            "group": "DC"
+          },
+          {
+            "id": "skin_batman",
+            "name": "Batman",
+            "tier": "Lifer",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Arkham City model, Garry's Mod port by MatMADNESS and PlumpZombie (Steam Workshop 3339689455), ported to CS:S, any team",
+            "colors": [],
+            "special": "",
+            "group": "DC"
+          },
+          {
+            "id": "skin_spiderman",
+            "name": "Spider-Man",
+            "tier": "Lifer",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "Garry's Mod model by DeltaWolf (Steam Workshop 188506510), ported to CS:S, any team",
+            "colors": [],
+            "special": "",
+            "group": "Marvel"
           }
         ]
       },
@@ -2109,7 +2250,8 @@
             "colors": [
               "3080FF"
             ],
-            "special": ""
+            "special": "",
+            "style": "bullet"
           },
           {
             "id": "tracer_green",
@@ -2122,7 +2264,8 @@
             "colors": [
               "40FF40"
             ],
-            "special": ""
+            "special": "",
+            "style": "bullet"
           },
           {
             "id": "tracer_red",
@@ -2135,7 +2278,50 @@
             "colors": [
               "FF3030"
             ],
-            "special": ""
+            "special": "",
+            "style": "bullet"
+          },
+          {
+            "id": "tracer_bolt_blue",
+            "name": "Blue Plasma Bolt",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Shots fly as short blue plasma bolts with a white-hot core, slower than a bullet",
+            "colors": [
+              "3070FF"
+            ],
+            "special": "",
+            "style": "bolt"
+          },
+          {
+            "id": "tracer_bolt_red",
+            "name": "Red Plasma Bolt",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Shots fly as short red plasma bolts with a white-hot core, slower than a bullet",
+            "colors": [
+              "FF2A2A"
+            ],
+            "special": "",
+            "style": "bolt"
+          },
+          {
+            "id": "tracer_dragon",
+            "name": "Dragon's Breath",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "A stream of fire from your barrel to wherever you hit, with sparks",
+            "colors": [
+              "FF8020"
+            ],
+            "special": "",
+            "style": "dragon"
           },
           {
             "id": "tracer_rainbow",
@@ -2146,7 +2332,51 @@
             "limited": 0,
             "description": "Animated, the tracer color cycles through every color",
             "colors": [],
-            "special": "rainbow"
+            "special": "rainbow",
+            "style": "bullet"
+          },
+          {
+            "id": "tracer_lightning",
+            "name": "Lightning",
+            "tier": "Kingpin",
+            "price": 4200,
+            "hours": 42.0,
+            "limited": 0,
+            "description": "Every shot is a crackling lightning bolt, with an electric splash where it lands",
+            "colors": [
+              "9CC8FF"
+            ],
+            "special": "",
+            "style": "lightning"
+          },
+          {
+            "id": "tracer_helix",
+            "name": "Double Helix",
+            "tier": "Kingpin",
+            "price": 4800,
+            "hours": 48.0,
+            "limited": 0,
+            "description": "Two strands, cyan and pink, spiral around every shot",
+            "colors": [
+              "00E5FF",
+              "FF40F0"
+            ],
+            "special": "",
+            "style": "helix"
+          },
+          {
+            "id": "tracer_rail",
+            "name": "Railgun",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "A glowing rail beam that hangs in the air and fades, with a shockwave ring where it hits",
+            "colors": [
+              "40A0FF"
+            ],
+            "special": "",
+            "style": "rail"
           }
         ]
       },
@@ -2163,7 +2393,8 @@
             "limited": 0,
             "description": "Sparks fly where you die",
             "colors": [],
-            "special": ""
+            "special": "",
+            "death": "sparks"
           },
           {
             "id": "death_smoke",
@@ -2174,7 +2405,8 @@
             "limited": 0,
             "description": "A puff of smoke where you die",
             "colors": [],
-            "special": ""
+            "special": "",
+            "death": "smoke"
           },
           {
             "id": "death_confetti",
@@ -2185,7 +2417,8 @@
             "limited": 0,
             "description": "Colorful confetti bursts where you die",
             "colors": [],
-            "special": ""
+            "special": "",
+            "death": "confetti"
           },
           {
             "id": "death_explode",
@@ -2196,7 +2429,8 @@
             "limited": 0,
             "description": "You blow up where you die (looks only, no damage)",
             "colors": [],
-            "special": ""
+            "special": "",
+            "death": "explode"
           }
         ]
       },
@@ -2213,7 +2447,8 @@
             "limited": 0,
             "description": "Bullets splat blue paint on walls",
             "colors": [],
-            "special": ""
+            "special": "",
+            "paint": "blue"
           },
           {
             "id": "paint_green",
@@ -2224,7 +2459,8 @@
             "limited": 0,
             "description": "Bullets splat green paint on walls",
             "colors": [],
-            "special": ""
+            "special": "",
+            "paint": "green"
           },
           {
             "id": "paint_red",
@@ -2235,7 +2471,8 @@
             "limited": 0,
             "description": "Bullets splat red paint on walls",
             "colors": [],
-            "special": ""
+            "special": "",
+            "paint": "red"
           },
           {
             "id": "paint_rainbow",
@@ -2246,7 +2483,8 @@
             "limited": 0,
             "description": "Every bullet splats a random color",
             "colors": [],
-            "special": ""
+            "special": "",
+            "paint": "rainbow"
           }
         ]
       },
@@ -2265,7 +2503,8 @@
             "colors": [
               "FFC800"
             ],
-            "special": ""
+            "special": "",
+            "vm_skin": 1
           },
           {
             "id": "gun_ice",
@@ -2278,7 +2517,8 @@
             "colors": [
               "60D0FF"
             ],
-            "special": ""
+            "special": "",
+            "vm_skin": 2
           },
           {
             "id": "gun_toxic",
@@ -2291,7 +2531,8 @@
             "colors": [
               "40FF20"
             ],
-            "special": ""
+            "special": "",
+            "vm_skin": 3
           },
           {
             "id": "gun_rainbow",
@@ -2302,7 +2543,8 @@
             "limited": 0,
             "description": "Your weapon flows through every color, in first person too on the 10 main guns",
             "colors": [],
-            "special": "rainbow"
+            "special": "rainbow",
+            "vm_skin": 4
           }
         ]
       },
@@ -2319,7 +2561,8 @@
             "limited": 0,
             "description": "Throw a banana. Peels everywhere",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props/cs_italy/bananna.mdl"
           },
           {
             "id": "nade_melon",
@@ -2330,7 +2573,8 @@
             "limited": 0,
             "description": "Throw a watermelon. It bursts into chunks",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props_junk/watermelon01.mdl"
           },
           {
             "id": "nade_cone",
@@ -2341,7 +2585,8 @@
             "limited": 0,
             "description": "Throw a traffic cone. Cones fly out with a car horn",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props_junk/trafficcone001a.mdl"
           },
           {
             "id": "nade_chair",
@@ -2352,7 +2597,8 @@
             "limited": 0,
             "description": "Throw a full office chair. Squeaky chairs everywhere",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props/cs_office/chair_office.mdl"
           },
           {
             "id": "nade_toilet",
@@ -2363,7 +2609,8 @@
             "limited": 0,
             "description": "Throw a toilet. It flushes when it goes off",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props/cs_militia/toilet.mdl"
           },
           {
             "id": "nade_doll",
@@ -2374,7 +2621,8 @@
             "limited": 0,
             "description": "Throw a doll. It laughs like a madman when it goes off",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props_c17/doll01.mdl"
           },
           {
             "id": "nade_toxic",
@@ -2387,7 +2635,8 @@
             "colors": [
               "39FF14"
             ],
-            "special": ""
+            "special": "",
+            "boom": "sparks"
           },
           {
             "id": "nade_void",
@@ -2400,7 +2649,8 @@
             "colors": [
               "8A2BE2"
             ],
-            "special": ""
+            "special": "",
+            "boom": "ring"
           },
           {
             "id": "nade_plasma",
@@ -2413,7 +2663,8 @@
             "colors": [
               "00E5FF"
             ],
-            "special": ""
+            "special": "",
+            "boom": "nova"
           },
           {
             "id": "nade_breen",
@@ -2424,7 +2675,8 @@
             "limited": 0,
             "description": "Throw a stone bust. It shatters",
             "colors": [],
-            "special": ""
+            "special": "",
+            "model": "models/props_combine/breenbust.mdl"
           },
           {
             "id": "nade_inferno",
@@ -2438,7 +2690,8 @@
               "FF3000",
               "FFB000"
             ],
-            "special": ""
+            "special": "",
+            "boom": "nova"
           },
           {
             "id": "nade_hula",
@@ -2449,7 +2702,9 @@
             "limited": 0,
             "description": "A rainbow hula doll with a trail. Shouts it's a party and explodes into confetti",
             "colors": [],
-            "special": "rainbow"
+            "special": "rainbow",
+            "model": "models/props_lab/huladoll.mdl",
+            "boom": "confetti"
           },
           {
             "id": "nade_party",
@@ -2460,7 +2715,248 @@
             "limited": 0,
             "description": "Rainbow grenades that change color in flight and explode into confetti",
             "colors": [],
-            "special": "rainbow"
+            "special": "rainbow",
+            "boom": "confetti"
+          }
+        ]
+      },
+      {
+        "key": "hat",
+        "name": "Hats",
+        "items": [
+          {
+            "id": "hat_milk",
+            "name": "Milk carton",
+            "tier": "Inmate",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "Got milk? You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_junk/garbage_milkcarton002a.mdl"
+          },
+          {
+            "id": "hat_cone",
+            "name": "Traffic cone",
+            "tier": "Inmate",
+            "price": 900,
+            "hours": 9.0,
+            "limited": 0,
+            "description": "A traffic cone on your head. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_junk/trafficcone001a.mdl"
+          },
+          {
+            "id": "hat_bucket",
+            "name": "Bucket",
+            "tier": "Inmate",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "A metal bucket worn upside down. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_junk/metalbucket01a.mdl"
+          },
+          {
+            "id": "hat_pot",
+            "name": "Cooking pot",
+            "tier": "Inmate",
+            "price": 1200,
+            "hours": 12.0,
+            "limited": 0,
+            "description": "Prison kitchen chic. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_c17/metalpot001a.mdl"
+          },
+          {
+            "id": "hat_lampshade",
+            "name": "Lampshade",
+            "tier": "Shot Caller",
+            "price": 1500,
+            "hours": 15.0,
+            "limited": 0,
+            "description": "Party animal. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_c17/lampshade001a.mdl"
+          },
+          {
+            "id": "hat_melon",
+            "name": "Watermelon",
+            "tier": "Shot Caller",
+            "price": 1800,
+            "hours": 18.0,
+            "limited": 0,
+            "description": "Melon head. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_junk/watermelon01.mdl"
+          },
+          {
+            "id": "hat_cactus",
+            "name": "Cactus",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "A little cactus growing out of your head. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props/de_inferno/cactus2.mdl"
+          },
+          {
+            "id": "hat_box",
+            "name": "Cardboard box",
+            "tier": "Shot Caller",
+            "price": 2400,
+            "hours": 24.0,
+            "limited": 0,
+            "description": "Nobody will ever find you. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_junk/cardboard_box004a.mdl"
+          },
+          {
+            "id": "hat_plant",
+            "name": "Office plant",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "A potted plant from cs_office. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props/cs_office/plant01.mdl"
+          },
+          {
+            "id": "hat_sunhat",
+            "name": "Sun hat",
+            "tier": "Kingpin",
+            "price": 3000,
+            "hours": 30.0,
+            "limited": 0,
+            "description": "A real hat, from the de_tides gift shop. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props/de_tides/vending_hat.mdl"
+          },
+          {
+            "id": "hat_breen",
+            "name": "Breen's head",
+            "tier": "Kingpin",
+            "price": 3600,
+            "hours": 36.0,
+            "limited": 0,
+            "description": "Wear the administrator. You see it too, from the inside",
+            "colors": [],
+            "special": "",
+            "model": "models/props_combine/breenbust.mdl"
+          },
+          {
+            "id": "hat_doom_mask",
+            "name": "Doom mask",
+            "tier": "Kingpin",
+            "price": 4500,
+            "hours": 45.0,
+            "limited": 0,
+            "description": "Doctor Doom's steel mask, cut from the Doom skin",
+            "colors": [],
+            "special": "",
+            "model": "models/jbs/hats/doom_mask3.mdl"
+          },
+          {
+            "id": "hat_doom_hood",
+            "name": "Doom hood",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "The steel mask with Doom's green hood around it",
+            "colors": [],
+            "special": "",
+            "model": "models/jbs/hats/doom_hood3.mdl"
+          }
+        ]
+      },
+      {
+        "key": "unusual",
+        "name": "Unusual effects",
+        "items": [
+          {
+            "id": "fx_flames",
+            "name": "Hellfire",
+            "tier": "Kingpin",
+            "price": 6000,
+            "hours": 60.0,
+            "limited": 0,
+            "description": "A crown of flickering flames. Floats over your head and turns, with or without a hat. Everyone sees it, you too when you look up",
+            "colors": [],
+            "special": "",
+            "effect": "flames"
+          },
+          {
+            "id": "fx_stars",
+            "name": "Orbiting stars",
+            "tier": "Kingpin",
+            "price": 7200,
+            "hours": 72.0,
+            "limited": 0,
+            "description": "Five gold stars spinning around your head, like you just got knocked out. Floats over your head and turns, with or without a hat. Everyone sees it, you too when you look up",
+            "colors": [],
+            "special": "",
+            "effect": "stars"
+          },
+          {
+            "id": "fx_plasma",
+            "name": "Plasma orbit",
+            "tier": "Kingpin",
+            "price": 7200,
+            "hours": 72.0,
+            "limited": 0,
+            "description": "Three plasma embers circling a blue halo. Floats over your head and turns, with or without a hat. Everyone sees it, you too when you look up",
+            "colors": [],
+            "special": "",
+            "effect": "plasma"
+          },
+          {
+            "id": "fx_storm",
+            "name": "Storm",
+            "tier": "Lifer",
+            "price": 9000,
+            "hours": 90.0,
+            "limited": 0,
+            "description": "Lightning crackles over your head. Floats over your head and turns, with or without a hat. Everyone sees it, you too when you look up",
+            "colors": [],
+            "special": "",
+            "effect": "storm"
+          },
+          {
+            "id": "fx_rainbow",
+            "name": "Rainbow halo",
+            "tier": "Lifer",
+            "price": 12000,
+            "hours": 120.0,
+            "limited": 0,
+            "description": "A ring of lights that cycles through every color. Floats over your head and turns, with or without a hat. Everyone sees it, you too when you look up",
+            "colors": [],
+            "special": "",
+            "effect": "rainbow"
+          },
+          {
+            "id": "fx_krackle",
+            "name": "Krackle halo",
+            "tier": "Lifer",
+            "price": 15000,
+            "hours": 150.0,
+            "limited": 0,
+            "description": "Doom's Kirby Krackle energy circling a green glow. Floats over your head and turns, with or without a hat. Everyone sees it, you too when you look up",
+            "colors": [],
+            "special": "",
+            "effect": "krackle"
           }
         ]
       },

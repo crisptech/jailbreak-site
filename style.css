@@ -254,11 +254,11 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .shop-list { padding: 4px 0 8px; }
 .shop-cat { border-bottom: 1px solid var(--edge-soft); }
 .shop-cat:last-child { border-bottom: 0; }
-.shop-cat summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 16px; cursor: pointer; list-style: none; }
+.shop-cat > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 16px; cursor: pointer; list-style: none; }
 .shop-cat summary::-webkit-details-marker { display: none; }
-.shop-cat summary::before { content: ''; align-self: center; border: 5px solid transparent; border-left: 7px solid var(--amber); border-right-width: 0; transition: transform 0.15s; }
-.shop-cat[open] summary::before { transform: rotate(90deg); }
-.shop-cat summary:hover { background: rgba(149, 136, 49, 0.3); }
+.shop-cat > summary::before, .shop-sub > summary::before { content: ''; align-self: center; border: 5px solid transparent; border-left: 7px solid var(--amber); border-right-width: 0; transition: transform 0.15s; }
+.shop-cat[open] > summary::before, .shop-sub[open] > summary::before { transform: rotate(90deg); }
+.shop-cat > summary:hover, .shop-sub > summary:hover { background: rgba(149, 136, 49, 0.3); }
 .shop-cat-name { font: 700 1.1rem/1.2 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; }
 .shop-cat-meta { color: var(--dim); font-size: 0.85rem; }
 .shop-cat table { width: calc(100% - 20px); margin: 0 10px 10px; border-collapse: collapse; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--edge-soft); font-size: 0.9rem; }
@@ -273,6 +273,24 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .shop-tag { padding: 1px 6px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); font: 700 0.85rem/1.4 var(--body); color: #fff; white-space: nowrap; }
 .shop-sw { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.35); }
 .shop-sw i { width: 14px; height: 14px; }
+.shop-fx { flex: none; width: 80px; height: 32px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); }
+.shop-note { margin: 10px 0 0; color: var(--dim); font-size: 0.85rem; }
+/* skins come in the server's groups, each folded inside the category */
+.shop-sub { margin: 0 10px 6px; border: 1px solid var(--edge-soft); background: rgba(0, 0, 0, 0.25); }
+.shop-sub > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.shop-sub-name { font: 700 1rem/1.2 var(--head); font-stretch: 80%; color: #fff; }
+.shop-sub table { width: calc(100% - 12px); margin: 0 6px 6px; }
+.shop-pic-box { display: contents; }
+img.shop-pic:not([src]) { display: none; } /* until its category opens; without JavaScript the <noscript> copy takes its place */
+.shop-pic { flex: none; width: 120px; height: 90px; object-fit: contain; background: radial-gradient(ellipse at 50% 60%, rgba(255, 255, 255, 0.10), rgba(0, 0, 0, 0.55) 70%); border: 1px solid rgba(255, 255, 255, 0.12); }
+.shop-credit { margin: 2px 0 0; color: var(--dim); font-size: 0.78rem; }
+.shop-credit a { color: inherit; }
+.cmds var { font-style: italic; opacity: 0.8; }
+@media (max-width: 520px) {
+  /* phones: a smaller picture, and the name, tags and credit wrap beside it instead of under it */
+  .shop-name:has(.shop-pic) { display: block; line-height: 1.9; }
+  .shop-pic { width: 80px; height: 60px; float: left; margin: 2px 10px 4px 0; }
+}
 .shop-chip { padding: 0 5px; border: 1px solid var(--edge); color: var(--dim); font: 700 0.68rem/1.5 var(--head); text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
 .shop-chip.fx { border-color: var(--ct); color: var(--ct); }
 .shop-chip.lim { border-color: var(--amber); color: var(--amber-text); }
@@ -295,6 +313,10 @@ kbd { padding: 0 5px; border: 1px solid var(--edge); background: rgba(0, 0, 0, 0
 .buy h3 { font: 700 1.1rem/1.2 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; padding-top: 4px; }
 .buy h3 kbd { font-size: 0.85em; text-transform: none; }
 .buy p { margin-top: 4px; color: var(--dim); }
+.cmds-h { margin: 24px 0 8px; font: 700 1.1rem/1.2 var(--head); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; }
+.cmds { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--edge); }
+.cmds dt { margin: 0; }
+.cmds dd { margin: 0; color: var(--dim); }
 
 /* ---- 5: maps */
 .maps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
